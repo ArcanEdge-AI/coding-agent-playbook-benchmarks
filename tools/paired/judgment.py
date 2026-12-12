@@ -101,9 +101,13 @@ FAMILIES = {
 
 
 def materialize(task, work):
-    work.mkdir()
     prompt, files = CASES[task]
-    for name, text in {**files, "TASK.md": prompt + "\n", "AGENTS.md": RULE}.items():
+    write_project(work, prompt, files, RULE)
+
+
+def write_project(work, prompt, files, rules):
+    work.mkdir()
+    for name, text in {**files, "TASK.md": prompt + "\n", "AGENTS.md": rules}.items():
         p = work / name
         p.parent.mkdir(exist_ok=True)
         p.write_text(text)

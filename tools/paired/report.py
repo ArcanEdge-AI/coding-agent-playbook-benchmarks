@@ -10,6 +10,7 @@ from pathlib import Path
 
 from effort import metrics, score, worksheet
 from prepare import EXTRA, suite
+import fieldwork
 
 
 def passed(checks):
@@ -162,7 +163,29 @@ def summarize(plan, records):
             if counts["delivered"]
             else None,
         )
+    detail = {}
+    for task in sorted(set(schema) & set(fieldwork.FAMILIES)):
+        detail[task] = {}
+        for arm in by_arm:
+            subset = [
+                r for r in records.values() if r["task"] == task and r["arm"] == arm
+            ]
+            detail[task][arm] = {
+                "attempts": len(subset),
+                "failures": {
+                    name: sum(not r["checks"][name] for r in subset)
+                    for name in sorted(schema[task][0])
+                },
+            }
     return dict(
+        **(
+            {
+                "fieldwork": detail,
+                "human_review": "Required separately before claiming readiness",
+            }
+            if detail
+            else {}
+        ),
         status="exploratory only",
         **metrics(records),
         totals=totals,

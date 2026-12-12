@@ -44,8 +44,11 @@ else:
     program = ["python3", "-B", "app.py"]
 
 import judgment
+import fieldwork
 
-if task in judgment.CASES:
+if task in fieldwork.FAMILIES:
+    fieldwork.probe(task, check)
+elif task in judgment.CASES:
     judgment.probe(task, check)
 elif task == "FIX-01":
     for n, page, size in [

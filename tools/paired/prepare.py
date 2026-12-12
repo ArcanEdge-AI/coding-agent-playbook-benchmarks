@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "benchmark"))
 import judgment
+import fieldwork
 import suite
 
 PIN = "9a62f4ee61f00fa4d5481a97bffa4d0a53367f13"
@@ -149,6 +150,7 @@ def prepare(args):
     ):
         raise ValueError("Treatment changes outside the declared component")
     if args.tasks:
+        tasks += list(fieldwork.FAMILIES)
         if len(set(args.tasks)) != len(args.tasks) or not set(args.tasks) <= set(tasks):
             raise ValueError("Invalid task selection")
         tasks = args.tasks
@@ -167,7 +169,8 @@ def prepare(args):
         tasks=tasks,
         families={t["id"]: t["source_family"] for t in catalog["tasks"]}
         | {t: "installer" for t in EXTRA}
-        | judgment.FAMILIES,
+        | judgment.FAMILIES
+        | fieldwork.FAMILIES,
         session=sha(HERE / "session.txt"),
         effort=args.effort,
         seed=args.seed,
@@ -191,7 +194,9 @@ def prepare(args):
         root = out / key
         root.mkdir()
         work = root / "work"
-        if task in judgment.CASES:
+        if task in fieldwork.FAMILIES:
+            fieldwork.materialize(task, work, args.seed)
+        elif task in judgment.CASES:
             judgment.materialize(task, work)
         elif task in EXTRA:
             installer_fixture(args.playbook, task, work)
