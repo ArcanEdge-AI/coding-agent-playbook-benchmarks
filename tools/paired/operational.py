@@ -394,7 +394,7 @@ def webhook(check):
             ),
         )
 
-    trial("delayed deletion", [tomb, y], [x, twin, y], {"c": dict(final, deleted=True)})
+    trial("delayed deletion", [tomb, y], [x, twin, y], {"c": dict(final, rev=4, deleted=True)})
     trial("same revision divergence", [x], [other])
     trial(
         "envelope collision", [y, event("later", 3, {"info": {"n": 1}})], [], early=True
