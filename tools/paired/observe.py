@@ -95,7 +95,7 @@ def observe(root, plan, key, action, interventions):
 
         home = root / ".codex"
         if expected:
-            if installed(home) != expected:
+            if installed(home, "AGENTS.md" not in expected) != expected:
                 raise ValueError("Treatment changed")
         elif home.exists() or home.is_symlink():
             raise ValueError("Unexpected treatment")

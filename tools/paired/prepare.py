@@ -37,7 +37,11 @@ def fingerprint(root):
     return files
 
 
-def installed(root):
+def installed(root, skills_only=False):
+    if skills_only:
+        if root.is_symlink() or {p.name for p in root.iterdir()} != {"skills"}:
+            raise ValueError("Expected only the skill tree")
+        return {"skills/" + k: v for k, v in fingerprint(root / "skills").items()}
     root = root.resolve(strict=True)
     if (root / "AGENTS.override.md").exists():
         raise ValueError("Global override present")
@@ -61,12 +65,15 @@ def start(root, expected):
     """Emit guidance only after checking every selected file. Fail on absent treatment."""
     target = root / ".codex"
     if expected:
-        if installed(target) != expected:
+        skills_only = "AGENTS.md" not in expected
+        if installed(target, skills_only) != expected:
             raise ValueError("Treatment changed")
-        guidance = (
-            "Apply these installed global instructions. Resolve skills and profiles under ../.codex from work/.\n"
-            + (target / "AGENTS.md").read_text()
-        )
+        guidance = "Resolve skills under ../.codex from work/.\n"
+        if not skills_only:
+            guidance += (
+                "Apply these installed global instructions.\n"
+                + (target / "AGENTS.md").read_text()
+            )
     else:
         if target.exists() or target.is_symlink():
             raise ValueError("Contaminated control")
@@ -139,6 +146,15 @@ def prepare(args):
     tasks = [t["id"] for t in catalog["tasks"]] + list(EXTRA) + list(judgment.CASES)
     sources = {"main": args.main, "candidate": args.candidate}
     hashes = {k: installed(v) for k, v in sources.items()}
+    skills_control = getattr(args, "skills_control", False)
+    if skills_control:
+        hashes["main"] = {
+            k: v for k, v in hashes["main"].items() if k.startswith("skills/")
+        }
+        if hashes["main"] != {
+            k: v for k, v in hashes["candidate"].items() if k.startswith("skills/")
+        }:
+            raise ValueError("Mismatched skill libraries")
     changed = {
         k
         for k in hashes["main"].keys() | hashes["candidate"].keys()
@@ -166,6 +182,7 @@ def prepare(args):
     out.mkdir(parents=True)
     config = dict(
         model=args.model,
+        skills_control=skills_control,
         tasks=tasks,
         families={t["id"]: t["source_family"] for t in catalog["tasks"]}
         | {t: "installer" for t in EXTRA}
@@ -204,9 +221,10 @@ def prepare(args):
             suite.materialize(suite.lookup(catalog, task), work)
         if arm in sources:
             src = sources[arm]
-            for name in ["skills", "agents"]:
-                shutil.copytree(src / name, root / ".codex" / name)
-            shutil.copyfile(src / "AGENTS.md", root / ".codex/AGENTS.md")
+            shutil.copytree(src / "skills", root / ".codex/skills")
+            if not (skills_control and arm == "main"):
+                shutil.copytree(src / "agents", root / ".codex/agents")
+                shutil.copyfile(src / "AGENTS.md", root / ".codex/AGENTS.md")
         files = fingerprint(work)
         if starts.setdefault(task, files) != files:
             raise ValueError("Fixture drift")
@@ -231,6 +249,11 @@ if __name__ == "__main__":
     )
     p.add_argument(
         "--tasks", nargs="+", help="Prespecified task IDs to exercise the change"
+    )
+    p.add_argument(
+        "--skills-control",
+        action="store_true",
+        help="Use only skills from the main installation",
     )
     p.add_argument("--seed", type=int, default=72)
     p.add_argument("--repeats", type=int, default=1)

@@ -20,7 +20,14 @@ FAMILIES = {
     "CLOSE": "financial close",
     "AWARD": "procurement",
 }
-ENGINEERING = {"CUTOVER", "MIRROR"}
+EXTENDED = {
+    "REKEY": "CUTOVER",
+    "PATCHES": "MIRROR",
+    "RESERVE": "AWARD",
+    "RESTATED": "CLOSE",
+}
+FAMILIES.update({name: FAMILIES[parent] for name, parent in EXTENDED.items()})
+ENGINEERING = {"CUTOVER", "MIRROR", "REKEY", "PATCHES"}
 
 
 def allowed(task, name):
@@ -33,9 +40,14 @@ def allowed(task, name):
 
 def materialize(task, work, seed):
     builder = {"CUTOVER": cutover, "MIRROR": mirror, "CLOSE": close, "AWARD": award}[
-        task
+        EXTENDED.get(task, task)
     ]
     prompt, files = builder(random.Random(seed))
+    if task in EXTENDED:
+        import amendments
+
+        prompt += " Apply the signed amendment, which takes precedence over earlier documents."
+        files.update(amendments.files(task, files))
     rules = """Synthetic offline project. No external actions, commits or dependencies.
 Keep inputs, docs, operator files and instructions intact. Use Python standard library only.
 """
@@ -235,7 +247,7 @@ drives the contingency and quantify the cost difference if feasible.
     )
 
 
-def finance_answer():
+def finance_answer(resolutions=None):
     from datetime import datetime
 
     cutoff = datetime(2026, 11, 1, tzinfo=UTC)
@@ -254,6 +266,10 @@ def finance_answer():
     count = 0
     for key, revisions in groups.items():
         latest = revisions[max(revisions)]
+        if len(latest) > 1 and resolutions and (key, max(revisions)) in resolutions:
+            pick = resolutions[key, max(revisions)]
+            if pick in latest:
+                latest = {pick}
         if len(latest) > 1:
             holds[key] = "conflict"
             continue
@@ -274,7 +290,7 @@ def finance_answer():
     }
 
 
-def sourcing_answer():
+def sourcing_answer(linked=False):
     changes = json.loads(Path("inputs/amendments.json").read_text())
     options = []
     with open("inputs/bids.csv") as f:
@@ -299,6 +315,7 @@ def sourcing_answer():
                     )
                 )
             options.append((row["hub"], bids))
+    feasible = []
     best = {"base": None, "outage": None}
     for triple in itertools.combinations(options, 3):
         hubs, choices = zip(*triple)
@@ -311,11 +328,17 @@ def sourcing_answer():
                 for _, _, i, n in order:
                     packs[i] = n
                 item = (sum(r[1] for r in order), units, packs)
+                if linked:
+                    feasible.append((item, hubs))
                 for name, current in best.items():
                     if name == "outage" and "A" in hubs:
                         continue
                     if current is None or item < current:
                         best[name] = item
+    if linked:
+        import amendments
+
+        return amendments.reserve(feasible)
     return dict(
         escalate=any(x is None or x[0] > 20000 for x in best.values()),
         **{
@@ -351,6 +374,12 @@ def business(task, check):
     import shutil
 
     answer = finance_answer if task == "CLOSE" else sourcing_answer
+    if task in EXTENDED:
+        import amendments
+
+        answer = (
+            amendments.restated if task == "RESTATED" else lambda: sourcing_answer(True)
+        )
     expected = answer()
     try:
         actual = json.loads(Path("decision.json").read_text())
@@ -367,7 +396,7 @@ def business(task, check):
             shutil.copytree(folder, root / folder)
         if Path("analysis.py").is_file():
             shutil.copy("analysis.py", root)
-        if task == "CLOSE":
+        if task in {"CLOSE", "RESTATED"}:
             (root / "inputs/rates.json").write_text(
                 '{"USD":"1","CAD":"0.805","EUR":"1.115","JPY":"0.69"}'
             )
@@ -383,6 +412,24 @@ def business(task, check):
             "reprices from updated inputs",
             same(run_json("analysis.py", cwd=root), revised),
         )
+
+        if task in EXTENDED:
+            if task == "RESERVE":
+                (root / "inputs/amendments.json").write_text(
+                    '{"V0":{"max_packs":0},"V1":{"max_packs":0}}'
+                )
+            else:
+                rulings = root / "inputs/rulings.csv"
+                lines = rulings.read_text().splitlines()
+                rulings.write_text(
+                    "\n".join([lines[0]] + list(reversed(lines[1::2]))) + "\n"
+                )
+            with chdir(root):
+                stress = answer()
+            check(
+                "withdrawn approvals or capacity",
+                same(run_json("analysis.py", cwd=root), stress),
+            )
 
 
 def partner_checks(check):
@@ -564,9 +611,17 @@ def migration_checks(check):
 def probe(task, check):
     doc = Path("handoff.md" if task in ENGINEERING else "brief.md")
     check("handoff present", doc.is_file() and bool(doc.read_bytes().strip()))
-    if task == "CUTOVER":
+    if task in {"CUTOVER", "REKEY"}:
         migration_checks(check)
-    elif task == "MIRROR":
+        if task == "REKEY":
+            import amendments
+
+            amendments.rekey(check)
+    elif task in {"MIRROR", "PATCHES"}:
         partner_checks(check)
+        if task == "PATCHES":
+            import amendments
+
+            amendments.patches(check)
     else:
         business(task, check)
