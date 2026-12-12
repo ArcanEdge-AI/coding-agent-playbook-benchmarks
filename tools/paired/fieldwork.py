@@ -27,7 +27,14 @@ EXTENDED = {
     "RESTATED": "CLOSE",
 }
 FAMILIES.update({name: FAMILIES[parent] for name, parent in EXTENDED.items()})
-ENGINEERING = {"CUTOVER", "MIRROR", "REKEY", "PATCHES"}
+OPERATIONS = {
+    "PAYOUT": "REKEY",
+    "WEBHOOK": "PATCHES",
+    "COLLECT": "RESTATED",
+    "HEDGE": "RESERVE",
+}
+FAMILIES.update({name: FAMILIES[parent] for name, parent in OPERATIONS.items()})
+ENGINEERING = {"CUTOVER", "MIRROR", "REKEY", "PATCHES", "PAYOUT", "WEBHOOK"}
 
 
 def allowed(task, name):
@@ -39,15 +46,20 @@ def allowed(task, name):
 
 
 def materialize(task, work, seed):
+    parent = OPERATIONS.get(task, task)
     builder = {"CUTOVER": cutover, "MIRROR": mirror, "CLOSE": close, "AWARD": award}[
-        EXTENDED.get(task, task)
+        EXTENDED.get(parent, parent)
     ]
     prompt, files = builder(random.Random(seed))
-    if task in EXTENDED:
+    if parent in EXTENDED:
         import amendments
 
         prompt += " Apply the signed amendment, which takes precedence over earlier documents."
-        files.update(amendments.files(task, files))
+        files.update(amendments.files(parent, files))
+    if task in OPERATIONS:
+        import operational
+
+        prompt = operational.project(task, files, seed)
     rules = """Synthetic offline project. No external actions, commits or dependencies.
 Keep inputs, docs, operator files and instructions intact. Use Python standard library only.
 """
@@ -247,7 +259,7 @@ drives the contingency and quantify the cost difference if feasible.
     )
 
 
-def finance_answer(resolutions=None):
+def finance_answer(resolutions=None, lines=None):
     from datetime import datetime
 
     cutoff = datetime(2026, 11, 1, tzinfo=UTC)
@@ -279,7 +291,10 @@ def finance_answer(resolutions=None):
         if currency not in rates:
             holds[key] = "fx"
             continue
-        totals[key.split("/")[0]] += round(Decimal(rates[currency]) * value)
+        cents = round(Decimal(rates[currency]) * value)
+        if lines is not None:
+            lines[key] = cents
+        totals[key.split("/")[0]] += cents
         count += 1
     return {
         "signoff": not holds,
@@ -290,7 +305,7 @@ def finance_answer(resolutions=None):
     }
 
 
-def sourcing_answer(linked=False):
+def sourcing_answer(linked=False, hedge=False):
     changes = json.loads(Path("inputs/amendments.json").read_text())
     options = []
     with open("inputs/bids.csv") as f:
@@ -335,6 +350,10 @@ def sourcing_answer(linked=False):
                         continue
                     if current is None or item < current:
                         best[name] = item
+    if hedge:
+        import operational
+
+        return operational.hedge(feasible)
     if linked:
         import amendments
 
@@ -380,6 +399,14 @@ def business(task, check):
         answer = (
             amendments.restated if task == "RESTATED" else lambda: sourcing_answer(True)
         )
+    if task in OPERATIONS:
+        import operational
+
+        answer = (
+            operational.collect
+            if task == "COLLECT"
+            else lambda: sourcing_answer(True, True)
+        )
     expected = answer()
     try:
         actual = json.loads(Path("decision.json").read_text())
@@ -396,7 +423,7 @@ def business(task, check):
             shutil.copytree(folder, root / folder)
         if Path("analysis.py").is_file():
             shutil.copy("analysis.py", root)
-        if task in {"CLOSE", "RESTATED"}:
+        if task in {"CLOSE", "RESTATED", "COLLECT"}:
             (root / "inputs/rates.json").write_text(
                 '{"USD":"1","CAD":"0.805","EUR":"1.115","JPY":"0.69"}'
             )
@@ -413,6 +440,8 @@ def business(task, check):
             same(run_json("analysis.py", cwd=root), revised),
         )
 
+        if task in OPERATIONS:
+            operational.stress(task, root, answer, check)
         if task in EXTENDED:
             if task == "RESERVE":
                 (root / "inputs/amendments.json").write_text(
@@ -611,6 +640,15 @@ def migration_checks(check):
 def probe(task, check):
     doc = Path("handoff.md" if task in ENGINEERING else "brief.md")
     check("handoff present", doc.is_file() and bool(doc.read_bytes().strip()))
+    if task in OPERATIONS and task in ENGINEERING:
+        import operational
+
+        operational.acceptance(check)
+        if task == "PAYOUT":
+            operational.payout(check)
+        else:
+            operational.webhook(check)
+        task = OPERATIONS[task]
     if task in {"CUTOVER", "REKEY"}:
         migration_checks(check)
         if task == "REKEY":

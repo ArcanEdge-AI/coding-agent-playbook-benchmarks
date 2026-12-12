@@ -1,5 +1,7 @@
 # Does an instruction change help?
 
+For changes to working systems with existing code and operational constraints, see [maintaining a working system](OPERATIONS.md).
+
 For interrupted migrations, partial updates, restatements and linked contingency planning, see [amended work samples and the skills-only control](AMENDMENTS.md).
 
 For harder development and business decisions, use the [fieldwork scenarios and blind review](FIELDWORK.md). The default suite remains unchanged.

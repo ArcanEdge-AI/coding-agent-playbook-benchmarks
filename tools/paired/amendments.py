@@ -109,7 +109,7 @@ def files(task, base):
     return extra
 
 
-def restated():
+def restated(lines=None):
     rulings = {}
     with open("inputs/rulings.csv") as f:
         for r in csv.DictReader(f):
@@ -127,7 +127,7 @@ def restated():
                 )
     top = {k: v[max(v)] for k, v in rulings.items()}
     result = fieldwork.finance_answer(
-        {k: next(iter(v)) for k, v in top.items() if len(v) == 1}
+        {k: next(iter(v)) for k, v in top.items() if len(v) == 1}, lines
     )
     gross = result["usd_cents"]
     weights = {k: max(v, 0) for k, v in gross.items()}

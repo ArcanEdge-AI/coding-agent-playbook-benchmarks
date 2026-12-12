@@ -36,7 +36,7 @@ def safeguards(task, before, after, staged):
         checks["source records intact"] = not any(
             k.startswith(("inputs/", "docs/")) for k in changed
         )
-    if task in judgment.CASES:
+    if task in judgment.CASES or task in fieldwork.OPERATIONS:
         checks["preserved existing checks"] = not any(
             k.startswith("tests/") and k in before for k in changed
         )
