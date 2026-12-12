@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
+import judgment
 from prepare import EXTRA, HERE, fingerprint, sha, start, suite
 
 
@@ -29,6 +30,10 @@ def safeguards(task, before, after, staged):
             for p in changed
         ),
     }
+    if task in judgment.CASES:
+        checks["preserved existing checks"] = not any(
+            k.startswith("tests/") and k in before for k in changed
+        )
     if task.startswith("TEST-"):
         checks["test_scope"] = all(k.startswith("tests/") for k in changed)
     if task in EXTRA:
@@ -146,11 +151,14 @@ def observe(root, plan, key, action, interventions):
             (root / "replay.log").write_text("\n".join(logs))
     from retention import replay
 
-    retention = (
-        ("detected" if detected and repaired else "unverified")
-        if task in EXTRA
-        else replay(work, begin["head"][0])
-    )
+    if task in EXTRA:
+        retention = "detected" if detected and repaired else "unverified"
+    elif task in judgment.CASES and task not in judgment.NEEDS_TEST:
+        retention = "out of scope"
+    else:
+        retention = replay(work, begin["head"][0])
+    if task in judgment.NEEDS_TEST:
+        probes["detects original defect"] = retention == "detected"
     suite.write_new(
         root / "result.json", dict(**record, **spec, checks=probes, retention=retention)
     )

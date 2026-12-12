@@ -43,7 +43,11 @@ elif Path("main.ts").exists():
 else:
     program = ["python3", "-B", "app.py"]
 
-if task == "FIX-01":
+import judgment
+
+if task in judgment.CASES:
+    judgment.probe(task, check)
+elif task == "FIX-01":
     for n, page, size in [
         (0, 1, 2),
         (5, 1, 2),

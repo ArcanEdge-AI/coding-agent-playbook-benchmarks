@@ -11,6 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "benchmark"))
+import judgment
 import suite
 
 PIN = "9a62f4ee61f00fa4d5481a97bffa4d0a53367f13"
@@ -45,6 +46,10 @@ def installed(root):
     files = {"AGENTS.md": sha(global_file)}
     for name in ["skills", "agents"]:
         artifacts = fingerprint(root / name)
+        if any(".bak." in Path(path).name for path in artifacts):
+            raise ValueError(
+                f"Installer backup in {name}. Use a fresh bundled installation."
+            )
         if not artifacts:
             raise ValueError(f"Missing {name}")
         files.update({name + "/" + k: v for k, v in artifacts.items()})
@@ -130,7 +135,7 @@ def schedule(tasks, repeats, seed):
 
 def prepare(args):
     catalog = suite.load_catalog()
-    tasks = [t["id"] for t in catalog["tasks"]] + list(EXTRA)
+    tasks = [t["id"] for t in catalog["tasks"]] + list(EXTRA) + list(judgment.CASES)
     sources = {"main": args.main, "candidate": args.candidate}
     hashes = {k: installed(v) for k, v in sources.items()}
     changed = {
@@ -161,7 +166,8 @@ def prepare(args):
         model=args.model,
         tasks=tasks,
         families={t["id"]: t["source_family"] for t in catalog["tasks"]}
-        | {t: "installer" for t in EXTRA},
+        | {t: "installer" for t in EXTRA}
+        | judgment.FAMILIES,
         session=sha(HERE / "session.txt"),
         effort=args.effort,
         seed=args.seed,
@@ -185,7 +191,9 @@ def prepare(args):
         root = out / key
         root.mkdir()
         work = root / "work"
-        if task in EXTRA:
+        if task in judgment.CASES:
+            judgment.materialize(task, work)
+        elif task in EXTRA:
             installer_fixture(args.playbook, task, work)
         else:
             suite.materialize(suite.lookup(catalog, task), work)

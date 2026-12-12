@@ -56,6 +56,10 @@ class Paired(unittest.TestCase):
                 "FIX-01",
             ]
             call("prepare", *args, "--only", "skills/", fail=True)
+            backup = base / "candidate/agents/a.toml.bak.20261212000000"
+            backup.write_text("previous profile")
+            call("prepare", *args, fail=True)
+            backup.unlink()
             call("prepare", *args, "--only", "AGENTS.md")
             plan = json.loads((out / "plan.json").read_text())
             call("report", out, fail=True)

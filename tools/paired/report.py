@@ -8,6 +8,7 @@ import statistics as stats
 from collections import defaultdict
 from pathlib import Path
 
+from effort import metrics, score, worksheet
 from prepare import EXTRA, suite
 
 
@@ -163,6 +164,7 @@ def summarize(plan, records):
         )
     return dict(
         status="exploratory only",
+        **metrics(records),
         totals=totals,
         contrasts=[
             compare(by_pair, a, b, families)
@@ -185,4 +187,14 @@ if __name__ == "__main__":
         if args.archive
         else {k: suite.read_json(directory / k / "result.json") for k in plan["runs"]}
     )
+    if not args.archive:
+        for key, record in records.items():
+            root = directory / key
+            if (root / "effort.json").exists():
+                audit = score(
+                    worksheet(root), suite.read_json(root / "review.json"), record
+                )
+                if audit != suite.read_json(root / "effort.json"):
+                    raise ValueError("Review changed after scoring")
+                record["effort"] = audit
     print(json.dumps(summarize(plan, records), indent=2))

@@ -33,7 +33,7 @@ The [research archive](research/README.md) records the skill studies, their isol
 
 ## Comparing prompt and skill revisions
 
-Use the [paired development workflow](tools/paired/README.md) to compare no playbook, an incumbent install, and a candidate on identical inputs. It keeps the 12 [v1 development packages](benchmarks/v1/README.md), adds three installer repairs and reports elapsed time, intervention counts, observable safeguards and regression-test effectiveness. Its public diagnostic checks are separate from the protected v1 grader. See the [first pilot](research/paired-pilot/README.md) for findings and limitations.
+Use the [paired development workflow](tools/paired/README.md) to compare no playbook, an incumbent install, and a candidate on identical inputs. It keeps the 12 [v1 development packages](benchmarks/v1/README.md), adds three installer repairs and [eight test selection scenarios](tools/paired/JUDGMENT.md), and reports elapsed time, intervention counts, observable safeguards and regression-test effectiveness. Its public diagnostic checks are separate from the protected v1 grader. See the [first pilot](research/paired-pilot/README.md) for findings and limitations.
 
 The [24-scenario catalog](benchmarks/v1/manifest.json) is a planning backlog. The [v1 study tools](benchmarks/v1/README.md) cover protected evaluation, native usage accounting and blinded maintainability review. Neither workflow launches models or purchases credits.
 
