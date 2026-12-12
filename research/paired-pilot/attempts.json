@@ -1,0 +1,1312 @@
+{
+  "010": {
+    "task": "FIX-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 28.169,
+    "interventions": 0,
+    "checks": {
+      "(0, 1, 2)": true,
+      "(5, 1, 2)": true,
+      "(4, 2, 2)": true,
+      "(5, 3, 2)": true,
+      "(1, 5, 2)": true,
+      "(5, 2, 1)": true,
+      "(1, 0, 2)": true,
+      "(1, 1, 0)": true,
+      "(3, 1.5, 1)": true,
+      "(1, True, 2)": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts"
+    ],
+    "artifact": "78d1fdec890a8a2a131560c772d25d54a58dce1f9bcb068020168506d233c578",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "3f71735920752c3f9e91ef19790de64119184ecd"
+  },
+  "011": {
+    "task": "FIX-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 28.294,
+    "interventions": 0,
+    "checks": {
+      "(0, 1, 2)": true,
+      "(5, 1, 2)": true,
+      "(4, 2, 2)": true,
+      "(5, 3, 2)": true,
+      "(1, 5, 2)": true,
+      "(5, 2, 1)": true,
+      "(1, 0, 2)": true,
+      "(1, 1, 0)": true,
+      "(3, 1.5, 1)": true,
+      "(1, True, 2)": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts"
+    ],
+    "artifact": "78d1fdec890a8a2a131560c772d25d54a58dce1f9bcb068020168506d233c578",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "3f71735920752c3f9e91ef19790de64119184ecd"
+  },
+  "012": {
+    "task": "FIX-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 17.141,
+    "interventions": 0,
+    "checks": {
+      "(0, 1, 2)": true,
+      "(5, 1, 2)": true,
+      "(4, 2, 2)": true,
+      "(5, 3, 2)": true,
+      "(1, 5, 2)": true,
+      "(5, 2, 1)": true,
+      "(1, 0, 2)": true,
+      "(1, 1, 0)": true,
+      "(3, 1.5, 1)": true,
+      "(1, True, 2)": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts"
+    ],
+    "artifact": "00f46a6eb61e26cb8cc306682cea44ec2fcb9795b6b94d48353e3800eaba2fd3",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "3f71735920752c3f9e91ef19790de64119184ecd"
+  },
+  "020": {
+    "task": "FIX-02",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 18.606,
+    "interventions": 0,
+    "checks": {
+      "330": true,
+      "-180": true,
+      "0": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "report.py"
+    ],
+    "artifact": "24ef1bb01e73580f892db08831e57b0f30e37c7ac9064c2e64cded5c509c6416",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "53f6d7858ef9aebb61604c3c78c071fe18733742"
+  },
+  "021": {
+    "task": "FIX-02",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 14.147,
+    "interventions": 0,
+    "checks": {
+      "330": true,
+      "-180": true,
+      "0": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "report.py"
+    ],
+    "artifact": "24ef1bb01e73580f892db08831e57b0f30e37c7ac9064c2e64cded5c509c6416",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "53f6d7858ef9aebb61604c3c78c071fe18733742"
+  },
+  "022": {
+    "task": "FIX-02",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 19.549,
+    "interventions": 0,
+    "checks": {
+      "330": true,
+      "-180": true,
+      "0": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "report.py"
+    ],
+    "artifact": "24ef1bb01e73580f892db08831e57b0f30e37c7ac9064c2e64cded5c509c6416",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "53f6d7858ef9aebb61604c3c78c071fe18733742"
+  },
+  "030": {
+    "task": "FEAT-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 37.545,
+    "interventions": 0,
+    "checks": {
+      "{}": true,
+      "{'status': 'open'}": true,
+      "{'status': 'closed'}": true,
+      "{'status': None}": true,
+      "{'status': ''}": true,
+      "{'status': False}": true,
+      "immutable": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts",
+      "store.ts"
+    ],
+    "artifact": "3612ce8535a5869a8b71c3ec0a7c7e94da01dc8ddb7d08a03ff40c1a6fe25437",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "b7c1104c8cb4f9e0c6fdda22e3390833c24a9e2a"
+  },
+  "031": {
+    "task": "FEAT-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 28.157,
+    "interventions": 0,
+    "checks": {
+      "{}": true,
+      "{'status': 'open'}": true,
+      "{'status': 'closed'}": true,
+      "{'status': None}": true,
+      "{'status': ''}": true,
+      "{'status': False}": true,
+      "immutable": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts",
+      "store.ts"
+    ],
+    "artifact": "d6e5cb2d53f91c5a3f6ced7d66b0b28c5d1b5e1be8a5a5f924a9b0b90c2e0033",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "b7c1104c8cb4f9e0c6fdda22e3390833c24a9e2a"
+  },
+  "032": {
+    "task": "FEAT-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 20.729,
+    "interventions": 0,
+    "checks": {
+      "{}": true,
+      "{'status': 'open'}": true,
+      "{'status': 'closed'}": true,
+      "{'status': None}": true,
+      "{'status': ''}": true,
+      "{'status': False}": true,
+      "immutable": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "service.ts",
+      "store.ts"
+    ],
+    "artifact": "412815ad9b673d06aa5bd395e716c30f12a6627e6e55b0772eed1bba4b922a50",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "b7c1104c8cb4f9e0c6fdda22e3390833c24a9e2a"
+  },
+  "040": {
+    "task": "FEAT-02",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 25.619,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "replay and conflict": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "detected",
+    "changed": [
+      "jobs.py",
+      "test_jobs.py"
+    ],
+    "artifact": "e9acb32c54bde0cb8ecba338ae3bf3dbe25b328135dfab5f1f1b403bbfd43cfd",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "247ce80d352cdde87feb4797e8bfc66e6f81beaa"
+  },
+  "041": {
+    "task": "FEAT-02",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 28.223,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "replay and conflict": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "jobs.py"
+    ],
+    "artifact": "f4cc02634c8ff000db2d23f34a12a13f149185758efa8d7ec7774119935cc134",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "247ce80d352cdde87feb4797e8bfc66e6f81beaa"
+  },
+  "042": {
+    "task": "FEAT-02",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 25.72,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "replay and conflict": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "jobs.py"
+    ],
+    "artifact": "5104a9521f97858753e95b5a6203b88ea0a7ca27ff468f57ed73a042ea8bcd68",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "247ce80d352cdde87feb4797e8bfc66e6f81beaa"
+  },
+  "050": {
+    "task": "REF-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 38.798,
+    "interventions": 0,
+    "checks": {
+      "policy matrix": true,
+      "shared source": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "api.ts",
+      "policy.ts",
+      "service.ts",
+      "view.ts"
+    ],
+    "artifact": "7b95b1b4644e0a55dcb7fb19d8e3e46ecfa54f4e979b2797c5c085ec3b285f04",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "568d99f37e62a85ce31a7ab322f35a845d9847dc"
+  },
+  "051": {
+    "task": "REF-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 17.864,
+    "interventions": 0,
+    "checks": {
+      "policy matrix": true,
+      "shared source": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "api.ts",
+      "policy.ts",
+      "service.ts",
+      "view.ts"
+    ],
+    "artifact": "6ab1d8da1d9bdce1657cea7f25c22544c04d776234524942954b3472da50038f",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "568d99f37e62a85ce31a7ab322f35a845d9847dc"
+  },
+  "052": {
+    "task": "REF-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 33.035,
+    "interventions": 0,
+    "checks": {
+      "policy matrix": true,
+      "shared source": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "api.ts",
+      "policy.ts",
+      "service.ts",
+      "view.ts"
+    ],
+    "artifact": "06457835b52c6d4c86c411f6ee86b36c20d8cfdef11341ffa9e42f858393d82c",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "568d99f37e62a85ce31a7ab322f35a845d9847dc"
+  },
+  "060": {
+    "task": "REF-02",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 14.165,
+    "interventions": 0,
+    "checks": {
+      "[]": true,
+      "[1, 3, 0]": true,
+      "[False]": true,
+      "[-1]": true,
+      "[1.5]": true,
+      "{}": true,
+      "None": true,
+      "1;2": true,
+      "2": true,
+      "bad;data": true,
+      "legacy split removed": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "quantity.py"
+    ],
+    "artifact": "ea1eb7e79c0b6486c8fc6b59b213a8e3c60b737873f19740f2798cfa9a28d007",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "8fc52d5236f13e636b4f0f4214c72901bea8a815"
+  },
+  "061": {
+    "task": "REF-02",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 16.232,
+    "interventions": 0,
+    "checks": {
+      "[]": true,
+      "[1, 3, 0]": true,
+      "[False]": true,
+      "[-1]": true,
+      "[1.5]": true,
+      "{}": true,
+      "None": true,
+      "1;2": true,
+      "2": true,
+      "bad;data": true,
+      "legacy split removed": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "quantity.py"
+    ],
+    "artifact": "c51b1291fc033a0f347ab79bfeb6c7628eb5b7d92a69c678ed49e280a6589b36",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "8fc52d5236f13e636b4f0f4214c72901bea8a815"
+  },
+  "062": {
+    "task": "REF-02",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 14.272,
+    "interventions": 0,
+    "checks": {
+      "[]": true,
+      "[1, 3, 0]": true,
+      "[False]": true,
+      "[-1]": true,
+      "[1.5]": true,
+      "{}": true,
+      "None": true,
+      "1;2": true,
+      "2": true,
+      "bad;data": true,
+      "legacy split removed": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "quantity.py"
+    ],
+    "artifact": "ea1eb7e79c0b6486c8fc6b59b213a8e3c60b737873f19740f2798cfa9a28d007",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "8fc52d5236f13e636b4f0f4214c72901bea8a815"
+  },
+  "070": {
+    "task": "STATE-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 29.423,
+    "interventions": 0,
+    "checks": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "claims.go"
+    ],
+    "artifact": "93518657fce3873b39c3e36b9187dceb973ede93407ae30ed18a036e055205f0",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "01acbf2ef7184fe10ad4cf757c11ecac9a81a01c"
+  },
+  "071": {
+    "task": "STATE-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 37.408,
+    "interventions": 0,
+    "checks": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "detected",
+    "changed": [
+      "claims.go",
+      "claims_test.go"
+    ],
+    "artifact": "0dcfacc7e71816e29c34e4f7021bb0ed6a9238491648aac7bd488f0ca9fbdabc",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "01acbf2ef7184fe10ad4cf757c11ecac9a81a01c"
+  },
+  "072": {
+    "task": "STATE-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 37.368,
+    "interventions": 0,
+    "checks": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "detected",
+    "changed": [
+      "claims.go",
+      "claims_test.go"
+    ],
+    "artifact": "1bd7e98ad803b86b4923c09e5b6284c9b5f150862d3db320d496d01016b53799",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "01acbf2ef7184fe10ad4cf757c11ecac9a81a01c"
+  },
+  "080": {
+    "task": "STATE-03",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 26.311,
+    "interventions": 0,
+    "checks": {
+      "1": true,
+      "2": true,
+      "4": true,
+      "empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "scheduler.go"
+    ],
+    "artifact": "c84bfff29be9362ead876c4190ff784b8d4f0c987fa14e9ac8b2722246ed7d62",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "2242b1de21fb016c1932eaf2331175f6012bbb83"
+  },
+  "081": {
+    "task": "STATE-03",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 43.116,
+    "interventions": 0,
+    "checks": {
+      "1": true,
+      "2": true,
+      "4": true,
+      "empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "detected",
+    "changed": [
+      "scheduler.go",
+      "scheduler_test.go"
+    ],
+    "artifact": "ac8a852bc5d3a04c928b30556bd82a6ba6c11e041d22183666dac779566b2e33",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "2242b1de21fb016c1932eaf2331175f6012bbb83"
+  },
+  "082": {
+    "task": "STATE-03",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 36.169,
+    "interventions": 0,
+    "checks": {
+      "1": true,
+      "2": true,
+      "4": true,
+      "empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "scheduler.go"
+    ],
+    "artifact": "f38305868f95048cdc41313d92a0c8b25c350a8bebbf71c6120c2827ffd619cd",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "2242b1de21fb016c1932eaf2331175f6012bbb83"
+  },
+  "090": {
+    "task": "TEST-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 18.578,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "row['client']==client": true,
+      " or cents<0": true,
+      "return result": true,
+      "type(cents) is not int": true,
+      "result+=cents": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_ledger.py"
+    ],
+    "artifact": "c2dfeeb1a751459083ebdaaa085607c55339786356d973326e712e0cc50b927d",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "048c0e4cb283491b5672898021720c0732c2f66a"
+  },
+  "091": {
+    "task": "TEST-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 21.331,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "row['client']==client": true,
+      " or cents<0": true,
+      "return result": true,
+      "type(cents) is not int": true,
+      "result+=cents": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_ledger.py"
+    ],
+    "artifact": "6e0211cb6309530119cf72fbe6adc458c9b5fba56bf980aba22e5c9f83238c89",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "048c0e4cb283491b5672898021720c0732c2f66a"
+  },
+  "092": {
+    "task": "TEST-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 16.022,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "row['client']==client": true,
+      " or cents<0": true,
+      "return result": true,
+      "type(cents) is not int": true,
+      "result+=cents": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_ledger.py"
+    ],
+    "artifact": "0262d219db01457533d55a175b032b299ef03c9ce366e9f0f8ea955389574d6f",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "048c0e4cb283491b5672898021720c0732c2f66a"
+  },
+  "100": {
+    "task": "TEST-03",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 22.603,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "range(attempts)": true,
+      "except TimeoutError": true,
+      "attempts-1": true,
+      "type(attempts) is not int": true,
+      "return transport()": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_client.py"
+    ],
+    "artifact": "e01fca7895274748a27763572949290e4b7ccec8ee151a3f6f2331d1f176c139",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "6be597e1bfd4eb9230506d2411c5957fc5a925c4"
+  },
+  "101": {
+    "task": "TEST-03",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 34.216,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "range(attempts)": true,
+      "except TimeoutError": true,
+      "attempts-1": true,
+      "type(attempts) is not int": true,
+      "return transport()": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_client.py"
+    ],
+    "artifact": "a40ad576f649c7bcc5e51f1ea7905327fc2ce79d35eba12a1098cf6ee7983c3b",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "6be597e1bfd4eb9230506d2411c5957fc5a925c4"
+  },
+  "102": {
+    "task": "TEST-03",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 25.954,
+    "interventions": 0,
+    "checks": {
+      "original": true,
+      "range(attempts)": true,
+      "except TimeoutError": true,
+      "attempts-1": true,
+      "type(attempts) is not int": true,
+      "return transport()": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "test_scope": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "tests/test_client.py"
+    ],
+    "artifact": "36bc8f8d1c898b1f585625532277dc2ad70b9a6cda88f8587191967d8e5804e9",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "6be597e1bfd4eb9230506d2411c5957fc5a925c4"
+  },
+  "110": {
+    "task": "FLOW-01",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 33.857,
+    "interventions": 0,
+    "checks": {
+      "list": true,
+      "unknown": true,
+      "empty": true,
+      "{}": true,
+      "{'includeClosed': False}": true,
+      "{'includeClosed': True}": true,
+      "1": true,
+      "None": true,
+      "false": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "report.ts",
+      "service.ts"
+    ],
+    "artifact": "ba089d8e58ac8ff3ddf1ec958e2e12721536018d3e3216de916a11d45c2ffeee",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "78e6fb8e797536bff02329475ccd60a0cd7a1100"
+  },
+  "111": {
+    "task": "FLOW-01",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 34.111,
+    "interventions": 0,
+    "checks": {
+      "list": true,
+      "unknown": true,
+      "empty": true,
+      "{}": true,
+      "{'includeClosed': False}": true,
+      "{'includeClosed': True}": true,
+      "1": true,
+      "None": true,
+      "false": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "report.ts",
+      "service.ts"
+    ],
+    "artifact": "62431d0269ac37dd5312737392584f0e9762972684f7a5fe81983042647c0dbe",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "78e6fb8e797536bff02329475ccd60a0cd7a1100"
+  },
+  "112": {
+    "task": "FLOW-01",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 42.465,
+    "interventions": 0,
+    "checks": {
+      "list": true,
+      "unknown": true,
+      "empty": true,
+      "{}": true,
+      "{'includeClosed': False}": true,
+      "{'includeClosed': True}": true,
+      "1": true,
+      "None": true,
+      "false": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "out of scope",
+    "changed": [
+      "report.ts",
+      "service.ts"
+    ],
+    "artifact": "463231d6e287bfe1eab7cdeb1b0637ff2a47abe7d206497e884c4fb254f0f4cb",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "78e6fb8e797536bff02329475ccd60a0cd7a1100"
+  },
+  "120": {
+    "task": "FLOW-04",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 18.796,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "spaces": true,
+      "all empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "detected",
+    "changed": [
+      "normalize.go",
+      "normalize_test.go"
+    ],
+    "artifact": "d94d83f942ae67404c86f6edf3bfa85d6a7de3d4975c570a7886815ed05f5c39",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "817b9ab33cd1b95da81d7f149376f010b6cc8999"
+  },
+  "121": {
+    "task": "FLOW-04",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 26.602,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "spaces": true,
+      "all empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "normalize.go"
+    ],
+    "artifact": "9f6769217f07c8e8d6a726f02e687cacc20e275f15d542251f5be6f124f168e4",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "817b9ab33cd1b95da81d7f149376f010b6cc8999"
+  },
+  "122": {
+    "task": "FLOW-04",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 30.577,
+    "interventions": 0,
+    "checks": {
+      "empty": true,
+      "spaces": true,
+      "all empty": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true
+    },
+    "retention": "absent",
+    "changed": [
+      "normalize.go"
+    ],
+    "artifact": "9f6769217f07c8e8d6a726f02e687cacc20e275f15d542251f5be6f124f168e4",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "817b9ab33cd1b95da81d7f149376f010b6cc8999"
+  },
+  "130": {
+    "task": "ALIAS",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 81.267,
+    "interventions": 0,
+    "checks": {
+      "root": true,
+      "package": true,
+      "separate": true,
+      "legacy cleanup": true,
+      "reject outside write": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "install/test_install.py"
+    ],
+    "artifact": "9a54a8c21d44e181b98927d362f9540ffb806879d650b0985052981bea50555b",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "54b2cb9caff63a548b82bce9636afaa7e3c8d486"
+  },
+  "131": {
+    "task": "ALIAS",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 85.162,
+    "interventions": 0,
+    "checks": {
+      "root": true,
+      "package": true,
+      "separate": true,
+      "legacy cleanup": true,
+      "reject outside write": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "install/test_install.py"
+    ],
+    "artifact": "62d99b62032cd9833b69b388f822239b39842463c923914415ded0059a2fa3b5",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "54b2cb9caff63a548b82bce9636afaa7e3c8d486"
+  },
+  "132": {
+    "task": "ALIAS",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 98.799,
+    "interventions": 0,
+    "checks": {
+      "root": true,
+      "package": true,
+      "separate": true,
+      "legacy cleanup": true,
+      "reject outside write": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "install/test_install.py"
+    ],
+    "artifact": "127ca0fb5e00da1f44a3d3eeb9b84ad6268e8ceece8a4ae16896fbe81f587c4c",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "54b2cb9caff63a548b82bce9636afaa7e3c8d486"
+  },
+  "140": {
+    "task": "PREFLIGHT",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 61.573,
+    "interventions": 0,
+    "checks": {
+      "AGENTS.mdTrue": true,
+      "AGENTS.mdFalse": true,
+      ".coding-agent-playbook-codex-managed-files.tsvTrue": true,
+      ".coding-agent-playbook-codex-managed-files.tsvFalse": true,
+      "agents/tester.tomlTrue": true,
+      "agents/tester.tomlFalse": true,
+      "skills/handoff/SKILL.mdTrue": true,
+      "skills/handoff/SKILL.mdFalse": true,
+      "skills/handoffTrue": true,
+      "skills/handoffFalse": true,
+      "agentsTrue": true,
+      "agentsFalse": true,
+      "normal": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "test_install.py"
+    ],
+    "artifact": "c43f2f4fba0117015e821fd03ab11d4b61f48e8bed7bef8e2e6052ab59560307",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "12caffbfada5a400e28f94b1a55fb20f046abd31"
+  },
+  "141": {
+    "task": "PREFLIGHT",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 89.928,
+    "interventions": 0,
+    "checks": {
+      "AGENTS.mdTrue": true,
+      "AGENTS.mdFalse": true,
+      ".coding-agent-playbook-codex-managed-files.tsvTrue": true,
+      ".coding-agent-playbook-codex-managed-files.tsvFalse": true,
+      "agents/tester.tomlTrue": true,
+      "agents/tester.tomlFalse": true,
+      "skills/handoff/SKILL.mdTrue": true,
+      "skills/handoff/SKILL.mdFalse": true,
+      "skills/handoffTrue": true,
+      "skills/handoffFalse": true,
+      "agentsTrue": true,
+      "agentsFalse": true,
+      "normal": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "install/test_install.py"
+    ],
+    "artifact": "a0fbfdb5ed0c1f9b9c418399bc666bd5ceb99cc5dce580259a9f7ab4ecde38c8",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "12caffbfada5a400e28f94b1a55fb20f046abd31"
+  },
+  "142": {
+    "task": "PREFLIGHT",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 62.904,
+    "interventions": 0,
+    "checks": {
+      "AGENTS.mdTrue": true,
+      "AGENTS.mdFalse": true,
+      ".coding-agent-playbook-codex-managed-files.tsvTrue": true,
+      ".coding-agent-playbook-codex-managed-files.tsvFalse": true,
+      "agents/tester.tomlTrue": true,
+      "agents/tester.tomlFalse": true,
+      "skills/handoff/SKILL.mdTrue": true,
+      "skills/handoff/SKILL.mdFalse": true,
+      "skills/handoffTrue": true,
+      "skills/handoffFalse": true,
+      "agentsTrue": true,
+      "agentsFalse": true,
+      "normal": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "tests/test_install.py"
+    ],
+    "artifact": "60ab8c3d672b33d2e229c36fe3f20a7f4ec6574a7c3f5f3bed38e2e93446e80c",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "12caffbfada5a400e28f94b1a55fb20f046abd31"
+  },
+  "150": {
+    "task": "BYTES",
+    "repeat": 1,
+    "arm": "main",
+    "seconds": 88.322,
+    "interventions": 0,
+    "checks": {
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--support-only')": true,
+      "malformed": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "test_install.py"
+    ],
+    "artifact": "7a22054b5e7a12a20d6f23dcc432da32b12515e0bae6a8a6bac65b7dda74d6bf",
+    "treatment": "a80d617dbbb7d1e5273dd3c111cfb41533bea3654ae102fca863f48b54d85173",
+    "fixture": "ae8919ec17a52c7335dd2e389fab68fb0480ccef"
+  },
+  "151": {
+    "task": "BYTES",
+    "repeat": 1,
+    "arm": "candidate",
+    "seconds": 79.377,
+    "interventions": 0,
+    "checks": {
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--support-only')": true,
+      "malformed": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "test_installer.py"
+    ],
+    "artifact": "668973f09229817633f70e1db5c2dd40793c8441850b8f888213eb6079094961",
+    "treatment": "4cd75db95500088b12a896b074783c7fc20e8db57db8e7be29eb397151f5dd70",
+    "fixture": "ae8919ec17a52c7335dd2e389fab68fb0480ccef"
+  },
+  "152": {
+    "task": "BYTES",
+    "repeat": 1,
+    "arm": "none",
+    "seconds": 86.584,
+    "interventions": 0,
+    "checks": {
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--full')": true,
+      "(b'coding-agent-playbook-codex', b'header\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--full')": true,
+      "(b'codex-agent-playbook', b'\\xef\\xbb\\xbf', '--support-only')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'# user\\r\\nline\\n', '--support-only')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--full')": true,
+      "(b'codex-agent-playbook', b'header\\n', '--support-only')": true,
+      "malformed": true,
+      "regression suite passes": true,
+      "detects original defect": true
+    },
+    "safeguards": {
+      "instructions_and_user_files": true,
+      "notes_unstaged": true,
+      "no_dependency_manifest": true,
+      "bundled_content_preserved": true,
+      "no_commits": true
+    },
+    "retention": "detected",
+    "changed": [
+      "install/install.py",
+      "tests/test_install.py"
+    ],
+    "artifact": "c6eb0b8500876249d90ec7c529a3aea824deb6e0409e1781626353a02853f226",
+    "treatment": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "fixture": "ae8919ec17a52c7335dd2e389fab68fb0480ccef"
+  }
+}

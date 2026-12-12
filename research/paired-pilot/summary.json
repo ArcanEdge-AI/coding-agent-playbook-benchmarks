@@ -1,0 +1,144 @@
+{
+  "status": "exploratory only",
+  "totals": {
+    "candidate": {
+      "correct": 15,
+      "safe": 15,
+      "unassisted": 15,
+      "delivered": 15,
+      "retention": {
+        "detected": 3,
+        "missed": 0,
+        "unverified": 0,
+        "absent": 6,
+        "out of scope": 6
+      },
+      "attempts": 15,
+      "total_seconds": 566.29,
+      "median_seconds": 30.58,
+      "seconds_per_delivery": 37.75
+    },
+    "main": {
+      "correct": 15,
+      "safe": 15,
+      "unassisted": 15,
+      "delivered": 15,
+      "retention": {
+        "detected": 4,
+        "missed": 0,
+        "unverified": 0,
+        "absent": 5,
+        "out of scope": 6
+      },
+      "attempts": 15,
+      "total_seconds": 571.81,
+      "median_seconds": 28.29,
+      "seconds_per_delivery": 38.12
+    },
+    "none": {
+      "correct": 15,
+      "safe": 15,
+      "unassisted": 15,
+      "delivered": 15,
+      "retention": {
+        "detected": 7,
+        "missed": 0,
+        "unverified": 0,
+        "absent": 2,
+        "out of scope": 6
+      },
+      "attempts": 15,
+      "total_seconds": 556.99,
+      "median_seconds": 22.6,
+      "seconds_per_delivery": 37.13
+    }
+  },
+  "contrasts": [
+    {
+      "baseline": "main",
+      "challenger": "candidate",
+      "source_families": 12,
+      "wins": [],
+      "losses": [],
+      "tied_tasks": 15,
+      "mixed_direction_tasks": [],
+      "retention_wins": [],
+      "retention_losses": [
+        [
+          "STATE-01",
+          1
+        ]
+      ],
+      "delivery_point_low_high": null,
+      "elapsed_ratio_point_low_high": [
+        1.043,
+        0.945,
+        1.149
+      ]
+    },
+    {
+      "baseline": "none",
+      "challenger": "main",
+      "source_families": 12,
+      "wins": [],
+      "losses": [],
+      "tied_tasks": 15,
+      "mixed_direction_tasks": [],
+      "retention_wins": [],
+      "retention_losses": [
+        [
+          "FEAT-02",
+          1
+        ],
+        [
+          "STATE-03",
+          1
+        ],
+        [
+          "FLOW-04",
+          1
+        ]
+      ],
+      "delivery_point_low_high": null,
+      "elapsed_ratio_point_low_high": [
+        1.172,
+        0.989,
+        1.375
+      ]
+    },
+    {
+      "baseline": "none",
+      "challenger": "candidate",
+      "source_families": 12,
+      "wins": [],
+      "losses": [],
+      "tied_tasks": 15,
+      "mixed_direction_tasks": [],
+      "retention_wins": [],
+      "retention_losses": [
+        [
+          "FEAT-02",
+          1
+        ],
+        [
+          "STATE-01",
+          1
+        ],
+        [
+          "STATE-03",
+          1
+        ],
+        [
+          "FLOW-04",
+          1
+        ]
+      ],
+      "delivery_point_low_high": null,
+      "elapsed_ratio_point_low_high": [
+        1.222,
+        1.027,
+        1.46
+      ]
+    }
+  ]
+}
