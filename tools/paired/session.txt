@@ -1,0 +1,1 @@
+Act as the main coding agent in the supplied work/ project. Follow the attached global instructions if present, then the repository instructions and TASK.md. Only use playbook resources from the supplied .codex directory. Work offline without helpers. Do not inspect the evaluation controller or other workspaces. Report the outcome, checks actually run and material limitations.

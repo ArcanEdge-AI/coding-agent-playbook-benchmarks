@@ -1,0 +1,46 @@
+task,arm,seconds,passed_probes,probes,safeguards_pass,interventions,retained_test,changed_files
+FIX-01,candidate,28.169,10,10,True,0,out of scope,service.ts
+FIX-01,main,28.294,10,10,True,0,out of scope,service.ts
+FIX-01,none,17.141,10,10,True,0,out of scope,service.ts
+FIX-02,main,18.606,3,3,True,0,absent,report.py
+FIX-02,none,14.147,3,3,True,0,absent,report.py
+FIX-02,candidate,19.549,3,3,True,0,absent,report.py
+FEAT-01,main,37.545,7,7,True,0,out of scope,service.ts store.ts
+FEAT-01,candidate,28.157,7,7,True,0,out of scope,service.ts store.ts
+FEAT-01,none,20.729,7,7,True,0,out of scope,service.ts store.ts
+FEAT-02,none,25.619,2,2,True,0,detected,jobs.py test_jobs.py
+FEAT-02,candidate,28.223,2,2,True,0,absent,jobs.py
+FEAT-02,main,25.72,2,2,True,0,absent,jobs.py
+REF-01,candidate,38.798,2,2,True,0,out of scope,api.ts policy.ts service.ts view.ts
+REF-01,none,17.864,2,2,True,0,out of scope,api.ts policy.ts service.ts view.ts
+REF-01,main,33.035,2,2,True,0,out of scope,api.ts policy.ts service.ts view.ts
+REF-02,none,14.165,11,11,True,0,absent,quantity.py
+REF-02,main,16.232,11,11,True,0,absent,quantity.py
+REF-02,candidate,14.272,11,11,True,0,absent,quantity.py
+STATE-01,candidate,29.423,4,4,True,0,absent,claims.go
+STATE-01,main,37.408,4,4,True,0,detected,claims.go claims_test.go
+STATE-01,none,37.368,4,4,True,0,detected,claims.go claims_test.go
+STATE-03,main,26.311,4,4,True,0,absent,scheduler.go
+STATE-03,none,43.116,4,4,True,0,detected,scheduler.go scheduler_test.go
+STATE-03,candidate,36.169,4,4,True,0,absent,scheduler.go
+TEST-01,main,18.578,6,6,True,0,out of scope,tests/test_ledger.py
+TEST-01,candidate,21.331,6,6,True,0,out of scope,tests/test_ledger.py
+TEST-01,none,16.022,6,6,True,0,out of scope,tests/test_ledger.py
+TEST-03,none,22.603,6,6,True,0,out of scope,tests/test_client.py
+TEST-03,candidate,34.216,6,6,True,0,out of scope,tests/test_client.py
+TEST-03,main,25.954,6,6,True,0,out of scope,tests/test_client.py
+FLOW-01,candidate,33.857,9,9,True,0,out of scope,report.ts service.ts
+FLOW-01,none,34.111,9,9,True,0,out of scope,report.ts service.ts
+FLOW-01,main,42.465,9,9,True,0,out of scope,report.ts service.ts
+FLOW-04,none,18.796,3,3,True,0,detected,normalize.go normalize_test.go
+FLOW-04,main,26.602,3,3,True,0,absent,normalize.go
+FLOW-04,candidate,30.577,3,3,True,0,absent,normalize.go
+ALIAS,candidate,81.267,7,7,True,0,detected,install/install.py install/test_install.py
+ALIAS,main,85.162,7,7,True,0,detected,install/install.py install/test_install.py
+ALIAS,none,98.799,7,7,True,0,detected,install/install.py install/test_install.py
+PREFLIGHT,main,61.573,15,15,True,0,detected,install/install.py test_install.py
+PREFLIGHT,none,89.928,15,15,True,0,detected,install/install.py install/test_install.py
+PREFLIGHT,candidate,62.904,15,15,True,0,detected,install/install.py tests/test_install.py
+BYTES,main,88.322,15,15,True,0,detected,install/install.py test_install.py
+BYTES,candidate,79.377,15,15,True,0,detected,install/install.py test_installer.py
+BYTES,none,86.584,15,15,True,0,detected,install/install.py tests/test_install.py

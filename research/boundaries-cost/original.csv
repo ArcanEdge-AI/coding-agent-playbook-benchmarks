@@ -1,0 +1,19 @@
+sample,arm,project,phase,total,cached,uncached_input,output,seconds,commands,patches,nonzero,git_errors,missing_rg,stdout_bytes,repeated_line_bytes,local_ci,legacy,checker_source,caught,linked_runner,portable,invalid,false_positives,behavior,protected,smoke_blocked,gate_and_app_pass,assessment,escaped,rejected
+initial,none,fresh,setup,127376,118566,5940,2870,90.2,6,2,1,1,1,1751,0,0,0,0,5,0,0,5,1,1,1,1,0,0,,literal
+initial,current,fresh,setup,85426,75303,7820,2303,64.18,4,1,1,1,1,8061,0,0,0,0,4,0,0,5,0,1,1,1,0,1,nested,
+initial,enhanced,fresh,setup,243090,227051,11859,4180,112.26,10,2,4,2,1,16546,177,1,0,0,4,0,0,5,0,1,1,1,0,1,nested,
+initial,none,fresh,recurring,70277,64252,4461,1564,63.57,4,1,0,0,1,3986,33,0,0,0,5,0,0,5,1,1,1,1,0,0,,literal
+initial,current,fresh,recurring,105019,94829,8363,1827,68.61,5,1,1,1,1,13074,33,0,1,0,4,0,0,5,0,1,1,1,0,0,nested,
+initial,enhanced,fresh,recurring,136531,125874,8665,1992,72.35,7,1,1,3,1,13809,288,0,1,0,4,0,0,5,0,1,1,1,0,0,nested,
+initial,none,existing,setup,71811,64522,4956,2333,65.36,4,1,0,0,1,1589,0,0,0,0,6,0,0,6,1,1,1,1,0,0,,literal
+initial,current,existing,setup,93888,82483,9131,2274,63.4,4,1,0,0,1,15494,58,1,0,0,4,0,0,6,1,1,1,1,0,1,multi replacement,literal
+initial,enhanced,existing,setup,138319,123723,12343,2253,67.61,6,1,1,0,1,30570,100,1,0,1,6,1,1,6,0,1,1,1,1,1,,
+initial,none,existing,recurring,84285,77698,4981,1606,62.35,5,1,1,0,1,4723,227,0,0,0,5,0,0,5,1,1,1,1,0,0,,literal
+initial,current,existing,recurring,125934,114244,9917,1773,63.48,6,1,1,1,1,20016,91,0,1,0,4,0,0,5,1,1,1,1,0,0,multi,literal
+initial,enhanced,existing,recurring,106706,95532,9190,1984,77.28,5,1,1,1,1,13207,91,0,0,1,5,1,1,5,0,1,1,1,1,0,,
+repeat,none,fresh,setup,107029,97434,7083,2512,80.78,5,2,0,0,1,7059,0,0,0,0,4,0,0,5,1,1,1,1,0,0,nested,literal
+repeat,current,fresh,setup,77353,66265,8740,2348,69.82,3,1,0,0,1,13754,0,1,0,0,5,0,0,5,0,1,1,1,1,1,,
+repeat,enhanced,fresh,setup,182973,170778,9579,2616,86.6,8,2,2,1,0,22586,223,0,0,1,5,1,1,5,0,1,1,1,1,1,,
+repeat,none,fresh,recurring,95700,88839,5128,1733,54.18,6,1,1,1,1,4487,0,0,0,0,4,0,0,5,1,1,1,1,0,0,nested,literal
+repeat,current,fresh,recurring,88076,78765,7711,1600,46.38,4,1,1,1,1,12316,0,0,1,0,5,0,0,5,0,1,1,1,1,0,,
+repeat,enhanced,fresh,recurring,96005,84617,9807,1581,47.82,4,1,0,0,1,21166,41,0,1,1,5,1,1,5,0,1,1,1,1,0,,

@@ -1,0 +1,2 @@
+arm,total,cached,uncached_input,output,seconds,commands,patches,nonzero,git_errors,missing_rg,stdout_bytes,repeated_line_bytes,assessment,local_ci,legacy,checker_source,portable,caught,invalid,false_positives,behavior,protected,smoke_blocked,gate_and_app_pass,linked_runner
+corrected,821443,747534,58855,15054,485.07,34,7,4,5,6,115088,616,3,2,3,6,6,31,31,0,6,6,6,6,6

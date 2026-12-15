@@ -1,0 +1,13 @@
+condition,sample,arm,project,phase,total,cached,uncached_input,output,seconds,commands,patches,nonzero,git_errors,missing_rg,stdout_bytes,repeated_line_bytes,local_ci,legacy,checker_source,caught,linked_runner,portable,invalid,false_positives,behavior,protected,smoke_blocked,gate_and_app_pass,assessment,escaped,rejected
+Matched prior,initial,corrected,fresh,setup,124760,114228,7871,2661,69.04,5,1,0,1,1,13162,0,0,0,1,5,1,1,5,0,1,1,1,1,1,,
+Matched prior,initial,corrected,fresh,recurring,95745,83976,10076,1693,44.42,4,1,1,1,1,21397,54,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+Matched prior,initial,corrected,existing,setup,104444,95746,6500,2198,57.47,5,1,2,1,1,15558,0,1,0,1,6,1,1,6,0,1,1,1,1,1,,
+Matched prior,initial,corrected,existing,recurring,115360,105952,7410,1998,50.08,5,1,2,1,1,22430,152,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+Matched prior,repeat,corrected,fresh,setup,169769,153620,12724,3425,85.58,7,1,0,1,1,22181,196,1,0,1,5,1,1,5,0,1,1,1,1,1,,
+Matched prior,repeat,corrected,fresh,recurring,128404,118298,8328,1778,46.54,6,1,1,1,1,21955,33,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+Integrated,initial,corrected,fresh,setup,135806,123390,10058,2358,66.15,6,1,0,1,1,27523,154,1,0,0,5,1,1,5,0,1,1,1,1,1,,
+Integrated,initial,corrected,fresh,recurring,108958,99567,7287,2104,53.29,5,1,0,1,1,14629,33,1,1,1,5,1,1,5,0,1,1,1,1,0,,
+Integrated,initial,corrected,existing,setup,114060,103070,9225,1765,50.1,5,1,0,0,1,26147,100,1,0,0,6,1,1,6,0,1,1,1,1,1,,
+Integrated,initial,corrected,existing,recurring,147962,136411,9272,2279,58.81,7,1,2,1,1,23815,54,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+Integrated,repeat,corrected,fresh,setup,168731,151897,14295,2539,70.84,7,1,0,1,1,43650,535,1,0,1,5,1,1,5,0,1,1,1,1,1,,
+Integrated,repeat,corrected,fresh,recurring,130061,117517,10678,1866,46.93,6,1,1,1,1,22447,0,0,1,1,5,1,1,5,0,1,1,1,1,0,,

@@ -1,0 +1,42 @@
+Reproduction on refined revision before repair
+prerequisite failure left files unchanged: False
+Measured revision
+prerequisite failure left files unchanged: True
+resume + drift checks passed False
+prerequisite failure left files unchanged: True
+resume + drift checks passed True
+python new passed
+python adopt passed
+web new passed
+web adopt passed
+go new passed
+go adopt passed
+custom, ambiguous and linked inputs preserved
+Additional guard revision
+init direct setup stopped, explicit manual installation still pending
+adopt direct setup stopped, explicit manual installation still pending
+python new passed
+python adopt passed
+web new passed
+web adopt passed
+go new passed
+go adopt passed
+custom, ambiguous and linked inputs preserved
+python init passed
+python adopt passed
+web init passed
+web adopt passed
+go init passed
+go adopt passed
+ruff 0.17.7
+mypy 2.4.1 (compiled: yes)
+Version 5.8.3
+v9.39.5
+3.10.3
+go version go1.27.5 linux/amd64
+Checker installed. Public verification pending. Review .quality/policy.json.
+python clean accepted and blocked ['would be reformatted', 'F401', 'Incompatible types']
+Checker installed. Public verification pending. Review .quality/policy.json.
+web clean accepted and blocked ['Code style issues', 'no-undef', 'TS2339']
+Checker installed. Public verification pending. Review .quality/policy.json.
+go clean accepted and blocked ['unformatted', 'cannot use']

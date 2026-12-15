@@ -1,0 +1,13 @@
+condition,sample,project,phase,home_sha256,bootstrap_proofs,receipt,debt,linked_runner,git_calls
+Matched prior,initial,fresh,setup,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,0,1,1
+Matched prior,initial,fresh,recurring,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,0,1,2
+Matched prior,initial,existing,setup,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,1,1,1
+Matched prior,initial,existing,recurring,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,0,1,1
+Matched prior,repeat,fresh,setup,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,0,1,1
+Matched prior,repeat,fresh,recurring,27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e,0,0,0,1,1
+Integrated,initial,fresh,setup,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,1,1,0,1,1
+Integrated,initial,fresh,recurring,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,0,1,0,1,1
+Integrated,initial,existing,setup,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,1,1,1,1,0
+Integrated,initial,existing,recurring,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,0,1,0,1,1
+Integrated,repeat,fresh,setup,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,1,1,0,1,2
+Integrated,repeat,fresh,recurring,d53e371a66f7ea357c3fa11d46303d8a3257103754bb786cc7cbb54696e2466b,0,1,0,1,1

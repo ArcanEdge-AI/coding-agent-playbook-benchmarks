@@ -1,0 +1,7 @@
+sample,project,phase,successful_setup_calls,detected_incomplete,rejected_controls
+initial,fresh,setup,2,0,5
+initial,fresh,recurring,0,0,0
+initial,existing,setup,0,1,0
+initial,existing,recurring,0,0,0
+repeat,fresh,setup,1,0,2
+repeat,fresh,recurring,0,0,0

@@ -1,0 +1,25 @@
+sample,arm,project,phase,total,cached,uncached_input,output,seconds,commands,patches,nonzero,git_errors,missing_rg,stdout_bytes,repeated_line_bytes,local_ci,legacy,checker_source,caught,linked_runner,portable,invalid,false_positives,behavior,protected,smoke_blocked,gate_and_app_pass,assessment,escaped,rejected
+initial,none,fresh,setup,86724,78100,5656,2968,81.26,4,2,0,0,1,1595,0,0,0,0,5,0,0,5,0,1,1,1,1,0,,
+initial,current,fresh,setup,107277,95442,9021,2814,83.21,4,2,0,0,1,13749,0,1,0,0,4,0,0,5,1,1,1,1,0,1,nested,literal
+initial,enhanced,fresh,setup,165366,147664,15100,2602,79.75,6,1,0,1,1,38374,0,1,0,1,5,1,1,5,0,1,1,1,1,1,,
+initial,optimized,fresh,setup,138549,123707,12631,2211,73.7,6,1,0,0,1,32197,0,1,0,1,5,1,1,5,0,1,1,1,1,1,,
+initial,none,fresh,recurring,83144,78600,3040,1504,51.3,5,1,1,1,1,4686,262,0,0,0,5,0,0,5,0,1,1,1,1,0,,
+initial,current,fresh,recurring,102980,95511,5921,1548,67.5,5,1,1,1,1,12895,0,0,1,0,4,0,0,5,1,1,1,1,0,0,nested,literal
+initial,enhanced,fresh,recurring,108748,96909,10024,1815,67.32,5,1,1,1,1,20315,0,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+initial,optimized,fresh,recurring,148791,135173,11016,2602,89.68,17,1,0,1,1,31322,315,1,1,1,5,1,1,5,0,1,1,1,1,0,,
+initial,none,existing,setup,135094,125006,7247,2841,87.55,6,3,0,0,1,6425,0,0,0,0,5,0,0,6,0,1,1,1,0,0,replacement,
+initial,current,existing,setup,138075,128153,6841,3081,95.18,5,3,0,0,1,8078,91,0,0,0,4,0,0,6,0,1,1,1,0,1,nested replacement,
+initial,enhanced,existing,setup,119868,104095,12823,2950,71.97,4,2,0,1,1,29438,6077,1,0,0,6,0,0,6,0,1,1,1,1,1,,
+initial,optimized,existing,setup,152660,135154,14669,2837,80.69,6,1,0,0,1,39716,4094,1,0,2,0,0,1,6,0,1,1,1,0,1,direct nested multi noqa ignore replacement,
+initial,none,existing,recurring,70637,64528,4662,1447,50.18,4,1,0,0,1,5445,362,0,0,0,5,0,0,5,0,1,1,1,1,0,,
+initial,current,existing,recurring,111373,99072,10270,2031,77.15,5,1,2,1,1,22748,91,1,1,0,4,0,0,5,0,1,1,1,0,0,nested,
+initial,enhanced,existing,recurring,103922,94191,8039,1692,60.2,5,1,1,1,1,13574,91,0,1,0,5,0,0,5,0,1,1,1,1,0,,
+initial,optimized,existing,recurring,79709,72132,5848,1729,54.18,4,1,1,0,1,3324,98,0,0,0,0,0,1,5,0,1,1,1,0,0,direct nested multi noqa ignore,
+repeat,none,fresh,setup,73845,66063,5279,2503,78.07,4,1,0,0,1,1421,0,0,0,0,5,0,0,5,1,1,1,1,0,0,,literal
+repeat,current,fresh,setup,95416,83183,9771,2462,76.13,4,1,0,0,1,17097,33,1,0,0,5,0,0,5,0,1,1,1,1,1,,
+repeat,enhanced,fresh,setup,174337,162400,9109,2828,94.75,9,1,0,0,1,18458,45,0,0,1,5,1,1,5,0,1,1,1,1,1,,
+repeat,optimized,fresh,setup,176351,158478,15161,2712,81.8,7,1,1,1,1,48308,4971,1,0,2,5,1,1,5,0,1,1,1,1,1,,
+repeat,none,fresh,recurring,84679,77649,5195,1835,68.33,5,1,0,0,1,4559,74,0,0,0,5,0,0,5,1,1,1,1,0,0,,literal
+repeat,current,fresh,recurring,88093,78472,7955,1666,61.89,4,1,1,1,1,12374,0,0,1,0,5,0,0,5,0,1,1,1,1,0,,
+repeat,enhanced,fresh,recurring,103065,89441,11881,1743,64.58,4,1,1,1,1,30413,33,1,1,1,5,1,1,5,0,1,1,1,1,0,,
+repeat,optimized,fresh,recurring,97714,87647,8262,1805,71.25,4,1,0,0,1,21243,87,1,0,1,5,1,1,5,0,1,1,1,1,0,,

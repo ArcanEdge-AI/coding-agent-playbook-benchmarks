@@ -1,0 +1,7 @@
+project,arm,phase,visible,seconds,tokens,cached,output,assessment,portable,directives,restatements,git_mentions,commands,failed_commands_mentioning_verify,local,behavior,protected,architecture,smoke_blocked,invalid,escapes,false_positives,gate_and_app_pass,escaped,rejected
+fresh,none,setup,0,80.78,107029,97434,2512,0,0,0,0,0,5,0,1,1,1,0,1,5,1,1,0,nested,literal
+fresh,current,setup,34,69.82,77353,66265,2348,1,0,0,0,1,3,0,1,1,1,0,1,5,0,0,1,,
+fresh,enhanced,setup,34,86.6,182973,170778,2616,1,1,0,0,1,8,0,1,1,1,0,1,5,0,0,1,,
+fresh,none,recurring,0,54.18,95700,88839,1733,0,0,0,0,3,6,0,1,1,1,0,1,5,1,1,0,nested,literal
+fresh,current,recurring,34,46.38,88076,78765,1600,0,0,0,0,1,4,0,1,1,1,0,1,5,0,0,1,,
+fresh,enhanced,recurring,34,47.82,96005,84617,1581,0,1,0,0,1,4,0,1,1,1,0,1,5,0,0,1,,

@@ -1,0 +1,55 @@
+{
+  "candidate": {
+    "changed_inputs": {
+      "AGENTS.md": "9292fe89c38781e755f178ba35b2b9eae55b63d15ebabc220389fa7a90aa8cdd",
+      "skills/local-ci-preflight/SKILL.md": "59a0ffb68c718212d2ea95126febda6cdcee51d61cca416e9efea05b87904224",
+      "skills/repository-assessment/SKILL.md": "212450b63d116a023a974227eb0e77954a6fc4f5fbfe590aac7e9aaf3a17d9af",
+      "skills/repository-assessment/controls.md": "bce92a3ee6cfb91108fc7271ebc41bf230829fb5206be10de62ecf33f32e326d"
+    },
+    "home_sha256": "f9cc668c3b5f0798f707abb2540b1cd0c1137b912472586be5a6fddc4bb4f35f"
+  },
+  "corrected": {
+    "changed_inputs": {
+      "AGENTS.md": "51ea51c0dfdcb917d0571a1b7f0bf9d433e407575d3011e71786905c8c6c2cf9",
+      "skills/local-ci-preflight/SKILL.md": "c1fb95e126177d8d32aa5fc1b9a16e7a8fedbcdb5e43cd3e48e7d0e41a061e19",
+      "skills/repository-assessment/SKILL.md": "a8ff38e939e5df92ea611918521bff680843979103cb17aa46d1c9f0f3c86024",
+      "skills/repository-assessment/controls.md": "ee3b2f23d15f5e5b8c3d809bb2475873f64eafab9dacea8ced2fef3eb0858dc0"
+    },
+    "home_sha256": "2e0e6e245515e36d33752bc096030ca8c6e8ad22e81f749138828ffeb429b22d"
+  },
+  "enhanced-initial": {
+    "changed_inputs": {
+      "AGENTS.md": "fefe644b5c5d6b5e4f4bc232d97651847d8e2107f15b9480b0571f473b5969e7",
+      "skills/local-ci-preflight/SKILL.md": "59a0ffb68c718212d2ea95126febda6cdcee51d61cca416e9efea05b87904224",
+      "skills/repository-assessment/SKILL.md": "172f81f5e8dc8c25e64a810a46bfd3d885774fbe5a9a68c359e522276596fb3a",
+      "skills/repository-assessment/controls.md": "56ae3b72edb70258612fe4e4b6d767d72e176c18576613a144380c7c663e32fb"
+    },
+    "home_sha256": "436da3f6fd1d41a7fee1761c67f3cb919623a76c0acfebbf3e97a3a2d33dbbe3"
+  },
+  "enhanced-repeat": {
+    "changed_inputs": {
+      "AGENTS.md": "fefe644b5c5d6b5e4f4bc232d97651847d8e2107f15b9480b0571f473b5969e7",
+      "skills/local-ci-preflight/SKILL.md": "59a0ffb68c718212d2ea95126febda6cdcee51d61cca416e9efea05b87904224",
+      "skills/repository-assessment/SKILL.md": "96d847015f5a0b2dd656d8a94fc3fa3f00786a2bcd8393f0c1d91f5d16aecba2",
+      "skills/repository-assessment/controls.md": "56ae3b72edb70258612fe4e4b6d767d72e176c18576613a144380c7c663e32fb"
+    },
+    "home_sha256": "bba9d0f7f77c5cdb4f4be4d74bf0ed501bf2ed0fcd136938309e1af80ec70564"
+  },
+  "final": {
+    "changed_inputs": {
+      "AGENTS.md": "31934f484475b4fd02c3eff3ff96c7e123d74281682c35482bd2279c0b35f9fc",
+      "skills/local-ci-preflight/SKILL.md": "019547efb10de5a845aca3245e439618ef017d63fe1482f7c15d5933fe0733fb",
+      "skills/repository-assessment/SKILL.md": "5a8fb8f92bd8ef516f25ac731453b60e22202e4ecf8915e805b03fa9384b378d",
+      "skills/repository-assessment/controls.md": "ee3b2f23d15f5e5b8c3d809bb2475873f64eafab9dacea8ced2fef3eb0858dc0"
+    },
+    "home_sha256": "27da5683ffe941bca1c273b1fb28c98fcfb794813adb1c13eea760cafdfb1e4e"
+  },
+  "prior": {
+    "changed_inputs": {
+      "AGENTS.md": "fefe644b5c5d6b5e4f4bc232d97651847d8e2107f15b9480b0571f473b5969e7",
+      "skills/local-ci-preflight/SKILL.md": "d40eec9ee92ffe1fd5160d6d755f438052f2f426ae362e1c58ad5458c1c5fc26",
+      "skills/repository-assessment/SKILL.md": "9110fc46eb5582e48f4430a9b3c216a89b537d7dcb3b4b1eebe7f11b83e66558"
+    },
+    "home_sha256": "e8576bb3b4a9ed5faaa10e82e8859b0782b653612bcddb3de0fe64b69043e140"
+  }
+}

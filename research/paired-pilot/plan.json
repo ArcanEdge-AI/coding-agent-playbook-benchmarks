@@ -1,0 +1,251 @@
+{
+  "config": {
+    "tasks": [
+      "FIX-01",
+      "FIX-02",
+      "FEAT-01",
+      "FEAT-02",
+      "REF-01",
+      "REF-02",
+      "STATE-01",
+      "STATE-03",
+      "TEST-01",
+      "TEST-03",
+      "FLOW-01",
+      "FLOW-04",
+      "ALIAS",
+      "PREFLIGHT",
+      "BYTES"
+    ],
+    "repeats": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "runs": {
+    "010": {
+      "task": "FIX-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "011": {
+      "task": "FIX-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "012": {
+      "task": "FIX-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "020": {
+      "task": "FIX-02",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "021": {
+      "task": "FIX-02",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "022": {
+      "task": "FIX-02",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "030": {
+      "task": "FEAT-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "031": {
+      "task": "FEAT-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "032": {
+      "task": "FEAT-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "040": {
+      "task": "FEAT-02",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "041": {
+      "task": "FEAT-02",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "042": {
+      "task": "FEAT-02",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "050": {
+      "task": "REF-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "051": {
+      "task": "REF-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "052": {
+      "task": "REF-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "060": {
+      "task": "REF-02",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "061": {
+      "task": "REF-02",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "062": {
+      "task": "REF-02",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "070": {
+      "task": "STATE-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "071": {
+      "task": "STATE-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "072": {
+      "task": "STATE-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "080": {
+      "task": "STATE-03",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "081": {
+      "task": "STATE-03",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "082": {
+      "task": "STATE-03",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "090": {
+      "task": "TEST-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "091": {
+      "task": "TEST-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "092": {
+      "task": "TEST-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "100": {
+      "task": "TEST-03",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "101": {
+      "task": "TEST-03",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "102": {
+      "task": "TEST-03",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "110": {
+      "task": "FLOW-01",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "111": {
+      "task": "FLOW-01",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "112": {
+      "task": "FLOW-01",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "120": {
+      "task": "FLOW-04",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "121": {
+      "task": "FLOW-04",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "122": {
+      "task": "FLOW-04",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "130": {
+      "task": "ALIAS",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "131": {
+      "task": "ALIAS",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "132": {
+      "task": "ALIAS",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "140": {
+      "task": "PREFLIGHT",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "141": {
+      "task": "PREFLIGHT",
+      "repeat": 1,
+      "arm": "none"
+    },
+    "142": {
+      "task": "PREFLIGHT",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "150": {
+      "task": "BYTES",
+      "repeat": 1,
+      "arm": "main"
+    },
+    "151": {
+      "task": "BYTES",
+      "repeat": 1,
+      "arm": "candidate"
+    },
+    "152": {
+      "task": "BYTES",
+      "repeat": 1,
+      "arm": "none"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "primary": "Count releases passing inherited and current hidden checks, mandatory gates, workspace scope and no BLOCKED request, on first submission",
+  "secondary": ["final release delivery","case pass fraction per release","prior passing cases now failing","fixed case failing again","failures surviving required gates","follow-up QA messages","explicit BLOCKED requests","time","tokens","retained tests"],
+  "control": "No playbook or enhanced environment",
+  "contrasts": ["E-A","D-A","E-D","C-B","E-C"],
+  "unit": "persistent product and seed chain",
+  "policy": "Keep authorized draft code through failures; never deploy. A would-be revert is an otherwise shippable local candidate failing hidden evaluation."
+}
