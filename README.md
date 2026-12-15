@@ -1,5 +1,17 @@
 # Coding Agent Playbook Benchmarks
 
+[Targeted setup and Windows verification](research/setup-verification/README.md) records the two post-study setup sessions and the native bundled installer checks.
+
+[Longitudinal study](research/longitudinal/README.md) follows two playbook revisions across ten consecutive changes to both fresh and existing projects.
+
+[Deterministic setup comparison](research/deterministic-setup/README.md) records paired setup and follow-up costs, actual tool use, enforcement and the correction trial.
+
+[Bounded setup study](research/setup-cost/README.md) compares public-command enforcement and setup usage against three historical measurements.
+
+[Repository control cost replay](research/boundaries-cost/README.md) separates cached input, new input, output and enforcement evidence across 36 additional Luna sessions.
+
+[Repository boundary study](tools/boundaries/README.md) compares fresh setup and incremental adoption, with [Luna results](research/boundaries-luna/README.md) for setup and subsequent work.
+
 [Run the harder multi-release challenge](tools/evolution/CHALLENGE.md) to compare staffing and royalty systems with evolving verification gates and separate cache accounting. Read the [60-session results](research/challenge-luna/README.md).
 
 Start with the [multi-release comparison](tools/evolution/README.md) to measure what happens when agents inherit code, receive feedback and extend a product. Compare playbook changes with improvements to the repository itself. For independent tasks, use the [paired evaluations](tools/paired/README.md). The [first five-way Luna comparison](research/evolution-luna/README.md) reports delivery, functional correctness and cost separately. The original release-readiness fixture and earlier studies remain available.

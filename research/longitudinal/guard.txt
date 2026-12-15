@@ -1,0 +1,11 @@
+Guard revision additional checks
+init direct setup stopped, explicit manual installation still pending
+adopt direct setup stopped, explicit manual installation still pending
+duplicate direct gate rejected, existing command executes it once
+python new passed
+python adopt passed
+web new passed
+web adopt passed
+go new passed
+go adopt passed
+custom, ambiguous and linked inputs preserved

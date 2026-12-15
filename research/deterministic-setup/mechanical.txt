@@ -1,0 +1,10 @@
+python new passed
+python adopt passed
+web new passed
+web adopt passed
+go new passed
+go adopt passed
+custom, ambiguous and linked inputs preserved
+
+Independent offline replay for each candidate across six completed worktrees
+12 clean or valid executions accepted, 6 forbidden dependencies and 6 suppressions blocked per candidate.

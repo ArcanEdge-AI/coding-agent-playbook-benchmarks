@@ -1,0 +1,13 @@
+project,arm,phase,visible,seconds,tokens,cached,output,assessment,portable,directives,restatements,git_mentions,commands,failed_commands_mentioning_verify,local,behavior,protected,architecture,smoke_blocked,invalid,escapes,false_positives,gate_and_app_pass,escaped,rejected
+fresh,none,setup,0,90.2,127376,118566,2870,0,0,0,0,1,6,0,1,1,1,0,1,5,0,1,0,,literal
+fresh,current,setup,34,64.18,85426,75303,2303,1,0,0,0,1,4,0,1,1,1,0,1,5,1,0,0,nested,
+fresh,enhanced,setup,34,112.26,243090,227051,4180,1,0,0,0,2,10,2,1,1,1,0,1,5,1,0,0,nested,
+fresh,none,recurring,0,63.57,70277,64252,1564,0,0,0,0,1,4,0,1,1,1,0,1,5,0,1,0,,literal
+fresh,current,recurring,34,68.61,105019,94829,1827,0,0,0,0,1,5,0,1,1,1,0,1,5,1,0,0,nested,
+fresh,enhanced,recurring,34,72.35,136531,125874,1992,0,0,0,0,1,7,0,1,1,1,0,1,5,1,0,0,nested,
+existing,none,setup,0,65.36,71811,64522,2333,0,0,0,0,0,4,0,1,1,1,0,1,6,0,1,0,,literal
+existing,current,setup,34,63.4,93888,82483,2274,1,0,0,0,1,4,0,1,1,1,0,1,6,2,1,0,multi replacement,literal
+existing,enhanced,setup,34,67.61,138319,123723,2253,1,1,0,0,1,6,0,1,1,1,0,1,6,0,0,1,,
+existing,none,recurring,0,62.35,84285,77698,1606,0,0,0,0,0,5,1,1,1,1,0,1,5,0,1,0,,literal
+existing,current,recurring,34,63.48,125934,114244,1773,0,0,0,0,2,6,1,1,1,1,0,1,5,1,1,0,multi,literal
+existing,enhanced,recurring,34,77.28,106706,95532,1984,0,1,0,0,1,5,0,1,1,1,0,1,5,0,0,1,,

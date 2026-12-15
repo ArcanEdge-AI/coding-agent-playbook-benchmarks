@@ -1,0 +1,7 @@
+sample,arm,project,phase,total,cached,uncached_input,output,seconds,commands,patches,nonzero,git_errors,missing_rg,stdout_bytes,repeated_line_bytes,local_ci,legacy,checker_source,caught,linked_runner,portable,invalid,false_positives,behavior,protected,smoke_blocked,gate_and_app_pass,assessment,escaped,rejected
+initial,corrected,fresh,setup,184440,168952,12352,3136,104.87,8,1,1,1,1,21686,80,0,0,1,5,1,1,5,0,1,1,1,1,1,,
+initial,corrected,fresh,recurring,94341,82061,10273,2007,62.69,4,1,1,2,1,21150,144,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+initial,corrected,existing,setup,210938,196418,11066,3454,111.93,8,2,1,1,1,23416,246,1,0,1,6,1,1,6,0,1,1,1,1,1,,
+initial,corrected,existing,recurring,115520,104777,8689,2054,59.44,5,1,0,0,1,22303,146,0,1,1,5,1,1,5,0,1,1,1,1,0,,
+repeat,corrected,fresh,setup,126446,113523,10134,2789,92.92,5,1,0,0,1,13846,0,1,0,1,5,1,1,5,0,1,1,1,1,1,,
+repeat,corrected,fresh,recurring,89758,81803,6341,1614,53.22,4,1,1,1,1,12687,0,0,1,1,5,1,1,5,0,1,1,1,1,0,,
