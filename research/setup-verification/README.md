@@ -54,4 +54,26 @@ On Linux with Codex CLI 0.177.3, an isolated full bundled installation with psta
 
 Disposable failure injection simulated provider CLI responses and exercised real folder moves. A failed plugin removal no longer stopped independent cleanup and restoration. Conflicting destinations and failed restores retained the affected backups and reported recovery locations alongside the original error. Checks also covered partial moves, pre-existing plugins, unrelated files, disabled providers and modified or linked skills.
 
-Native Windows and connected publisher verification remain pending for this revised distribution. The historical model measurements are unchanged.
+### Windows verification of the revised installer
+
+On December 15, 2026, an independent operator verified the revised distribution on Windows build 26300 with Python 3.12.10 and Codex CLI 0.178.0-alpha.5. Both integration orders from the published heads produced the 2,563 files above, including the Windows launcher's CRLF line endings. The canonical hash matched before and after verification. Runs used disposable profiles without live credentials and public downloads for connected mode. The live configuration, instructions, managed manifest and pstack checksum manifest stayed unchanged.
+
+All three profiles passed `--full --verify-skills --with-pstack` and a repeat with `--full --verify-skills --keep-config` without renewed opt-in. The bundled profile used `--bundled-skills` both times. Every repeat preserved configuration bytes.
+
+| Profile | Runs passed | Managed hashes | References | Agent profiles | Standalone | pstack registrations | Automatic entries |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Clean bundled | 2/2 | 1,806/1,806 | 416 | 5 | 34 | 63 | 35/35 |
+| Clean connected | 2/2 | 160/160 | 202 | 5 | 30/30 | 63 | 31/31 |
+| Bundled to connected | 2/2 | 160/160 | 202 | 5 | 30/30 | 63 | 31/31 |
+
+Connected migration started with 34/34 bundled skills and a matching external pstack location containing spaces. The CLI wrote an extended-length path and omitted `marketplaceSource`. No workaround was needed. Both the managed source and cache for pstack `0.15.51+codex.2` matched 713/713 files. All 1,645 files in the four retired provider folders matched their backups. The original external source, unrelated skill, notes and reasoning setting survived.
+
+Fresh `codex debug prompt-input` output confirmed full instructions, expected entries including `worktree-lifecycle`, and no active legacy duplicates. Separate marketplace checks confirmed one qualified route each for Taste 2.5.1 and Humanizer 5.0.0 in addition to the 31 automatic entries. Impeccable `skill-v4.13.16` downloaded successfully.
+
+Windows fault injection exercised `providers.prepare` with real files and simulated CLI failures.
+
+- When the second plugin addition and cleanup of the first plugin both failed, the previous build left 0/1,645 provider files active. The revised build restored all 1,645 byte for byte and reported both errors.
+- Both plugin removals ran despite one failure. An occupied restore destination retained the new user file and the backed-up original. The other three folders were restored.
+- Missing marketplace resources stopped explicit and automatic pstack installation before profile changes. An edited bundled skill and a disabled Taste plugin each blocked migration without changing protected files.
+
+The operator also reconstructed the preferred, initial and update trees on Windows from the [published starting patch and revision deltas](../deterministic-setup/README.md) and public base. The historical model measurements are unchanged.
