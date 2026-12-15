@@ -1,5 +1,7 @@
 # Playbook pilot · 12 December 2026
 
+> Historical run. These results predate per-session checks of the model-visible skill catalog. Skill availability in the prompt was unverified. Missing skill reads alone cannot establish whether the model chose to skip a skill.
+
 **No demonstrated improvement in completion or speed.** Every configuration passed the public checks. The candidate left fewer tests that caught original defects. This finding is exploratory and worth investigating before changing the testing policy.
 
 | Outcome | No playbook | Main | Candidate |

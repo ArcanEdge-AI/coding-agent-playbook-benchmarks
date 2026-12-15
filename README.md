@@ -1,4 +1,10 @@
-# Release Readiness Benchmark Fixture
+# Coding Agent Playbook Benchmarks
+
+[Run the harder multi-release challenge](tools/evolution/CHALLENGE.md) to compare staffing and royalty systems with evolving verification gates and separate cache accounting. Read the [60-session results](research/challenge-luna/README.md).
+
+Start with the [multi-release comparison](tools/evolution/README.md) to measure what happens when agents inherit code, receive feedback and extend a product. Compare playbook changes with improvements to the repository itself. For independent tasks, use the [paired evaluations](tools/paired/README.md). The [first five-way Luna comparison](research/evolution-luna/README.md) reports delivery, functional correctness and cost separately. The original release-readiness fixture and earlier studies remain available.
+
+## Release readiness fixture
 
 This is a compact, public, synthetic TypeScript fixture for evaluating coding-agent workflows. It has no customer data, production dependencies, network calls, clock dependence, or paid-service requirement.
 

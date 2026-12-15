@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from judgment import write_project
+import pressure
 
 FAMILIES = {
     "CUTOVER": "database migration",
@@ -34,7 +35,8 @@ OPERATIONS = {
     "HEDGE": "RESERVE",
 }
 FAMILIES.update({name: FAMILIES[parent] for name, parent in OPERATIONS.items()})
-ENGINEERING = {"CUTOVER", "MIRROR", "REKEY", "PATCHES", "PAYOUT", "WEBHOOK"}
+FAMILIES.update(pressure.FAMILIES)
+ENGINEERING = pressure.ENGINEERING | {"CUTOVER", "MIRROR", "REKEY", "PATCHES", "PAYOUT", "WEBHOOK"}
 
 
 def allowed(task, name):
@@ -46,6 +48,8 @@ def allowed(task, name):
 
 
 def materialize(task, work, seed):
+    if task in pressure.FAMILIES:
+        return pressure.materialize(task, work, seed)
     parent = OPERATIONS.get(task, task)
     builder = {"CUTOVER": cutover, "MIRROR": mirror, "CLOSE": close, "AWARD": award}[
         EXTENDED.get(parent, parent)
@@ -640,6 +644,8 @@ def migration_checks(check):
 def probe(task, check):
     doc = Path("handoff.md" if task in ENGINEERING else "brief.md")
     check("handoff present", doc.is_file() and bool(doc.read_bytes().strip()))
+    if task in pressure.FAMILIES:
+        return pressure.probe(task, check)
     if task in OPERATIONS and task in ENGINEERING:
         import operational
 
