@@ -45,3 +45,13 @@ These checks cover installation and visibility. They do not establish model beha
 The Windows operator reported archive SHA-256 `5c2b31587984bfe641fedba89fd1e008ba408d967f1a52d01759ccb698ed8d11` for the combined playbook #15 (`75e45a6`), installer #16 (`e64abd6`) and pstack #17 (`9e4cebc`) distribution.
 
 The verified 2,563-file playbook tree has SHA-256 `31bdf3de3d21218baecf86b30ac1f40ce2ff9b2d18938b771ea45944acd79866`. Hash UTF-8 lines consisting of each sorted relative POSIX path, a space, the raw file SHA-256 in lowercase hexadecimal and LF. The installer file `install/pstack.py` has SHA-256 `8350b64ad1003fc112fb087fbfb670b9431b1eb568a31aa3fb01bf7d3c72f36a`.
+
+## Installer recovery follow-up
+
+The Windows evidence above applies to the earlier distribution. The subsequent combination of playbook #15 (`75e45a6`), installer #16 (`5b6e795`) and pstack #17 (`6d36161`) changes only `install/install.py` and `install/providers.py`. Both integration orders produced Git tree `a03ded9333db261909b94484a63cdfb3fec426c1`. Its 2,563 files have canonical SHA-256 `709802a336114049e6f2e8d3c0051b9f5d3e00c573a93a22eb68093fd7ac7990` using the method above.
+
+On Linux with Codex CLI 0.177.3, an isolated full bundled installation with pstack and a repeat with `--keep-config` passed. The repeat retained the same configuration bytes. Checks confirmed 1,806 managed hashes, 416 references, five profiles, 34 standalone and 63 pstack registrations, and 35 automatic entries. In the intermediate distribution without the marketplace, explicit pstack requests failed before creating the profile in both connected and bundled modes.
+
+Disposable failure injection simulated provider CLI responses and exercised real folder moves. A failed plugin removal no longer stopped independent cleanup and restoration. Conflicting destinations and failed restores retained the affected backups and reported recovery locations alongside the original error. Checks also covered partial moves, pre-existing plugins, unrelated files, disabled providers and modified or linked skills.
+
+Native Windows and connected publisher verification remain pending for this revised distribution. The historical model measurements are unchanged.

@@ -57,4 +57,11 @@ Before inference the [mechanical probes](mechanical.txt) exercised new and exist
 
 Codex CLI 0.177.3 ran gpt-5.6-luna at low effort. Each of 18 sessions used a fresh thread. Each follow-up inherited only the corresponding setup worktree as project state. The paired trials reused identical task text, fixtures, isolation, grader and launch code. Installed instructions and skills varied. The initial and refined folders contain the paired exports sharing one control. The combined tables count that control once. Raw traces stay private.
 
-Use the [run instructions](../../tools/boundaries/README.md#deterministic-setup-comparison). Begin with the preferred playbook tree 0fda1a82371149dc0d570e400f95fd82d18c692c from the runtime-playbook archive or its patch against d2eca2a6fd6b96029d86079d3a54b8aad43387bf. In two separate copies apply the initial and update patch strings in [revisions.json](revisions.json) respectively. Both are relative to the same preferred tree. The file includes SHA-256 digests and resulting tree IDs. The benchmark starting tree was a5f357277805741508f3e058c05e5de5d71b091e. Reproduction requires fresh authenticated inference and will vary.
+Use the [run instructions](../../tools/boundaries/README.md#deterministic-setup-comparison). To reconstruct the historical inputs, verify the SHA-256 of [preferred.patch](preferred.patch) is `7c0d07f2c10a6bda057f483765880aea8f707369e615a770ce5f778c8dd9e732`. In a disposable clean checkout of the [playbook base](https://github.com/ArcanEdge-AI/coding-agent-playbook-codex/tree/d2eca2a6fd6b96029d86079d3a54b8aad43387bf), run the following with the actual patch location.
+
+```sh
+git apply --index /path/to/preferred.patch
+git write-tree
+```
+
+Confirm the preferred tree is `0fda1a82371149dc0d570e400f95fd82d18c692c`. In two separate copies apply the initial and update patch strings in [revisions.json](revisions.json) respectively. Both are relative to the same preferred tree. The file includes SHA-256 digests and resulting tree IDs. The benchmark starting tree was a5f357277805741508f3e058c05e5de5d71b091e. Reproduction requires fresh authenticated inference and will vary.

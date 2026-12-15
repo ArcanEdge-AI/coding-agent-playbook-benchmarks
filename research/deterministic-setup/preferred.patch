@@ -1,0 +1,1676 @@
+diff --git a/INSTALL.md b/INSTALL.md
+index 0d5a637..e6a104d 100644
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -1,5 +1,7 @@
+ # Install Coding Agent Playbook — Codex Edition
+ 
++Connected setup requires Codex CLI plugin support and network access. Use Python 3.11+ or install tomli on older Python for existing config files. For offline use, choose `--bundled-skills` in a separate profile. See [publisher details](plugins/README.md#writing-and-design-providers).
++
+ This file is written for both humans and AI coding agents.
+ 
+ The intended experience is:
+@@ -94,11 +96,7 @@ The installer also includes these self-contained workflow packages under the sam
+ - `repository-assessment`
+ - `platform-documentation`
+ - `technical-debt-auditor`
+-- `design-taste-frontend`
+ - `impeccable`
+-- `taste-new-website`
+-- `taste-redesign-website`
+-- `humanizer`
+ - `production-api-integration`
+ - `production-architecture-review`
+ - `production-code-quality`
+@@ -113,9 +111,9 @@ The installer also includes these self-contained workflow packages under the sam
+ - `production-testing-qa`
+ - `production-ux-accessibility`
+ 
+-Their supporting files, licenses, and notices are managed and copied with each package. See [third-party attribution](THIRD_PARTY.md). The Taste workflows require the sibling `design-taste-frontend` package; normal installs include it. Impeccable's `reference/` directory is intentional and validated alongside the other skills' `references/` directories.
++Their supporting files, licenses, and notices are managed and copied with each package. See [third-party attribution](THIRD_PARTY.md). Connected installs register Taste and Humanizer as publisher plugins outside this tree. Only bundled mode adds the four standalone packages described below. Impeccable's `reference/` directory is intentional and validated alongside the other skills' `references/` directories.
+ 
+-The installer copies Impeccable's skill and launchers. The launcher can fetch the engine associated with that skill release at first use under the invoking task's permissions. The four upstream helper contracts map to the existing Codex roles through bundled Markdown references. Both Taste workflows use Node 22 and a local Chromium-based browser for responsive checks and screenshots. Set `CHROME_PATH` to the browser executable if it is outside the search paths. The optional documentation and audit Python helpers require Python 3.10 or newer.
++The installer copies Impeccable's skill and launchers. The launcher can fetch the engine associated with that skill release at first use under the invoking task's permissions. The four upstream helper contracts map to the existing Codex roles through bundled Markdown references. The two bundled Taste workflows use Node 22 and a local Chromium-based browser for responsive checks and screenshots. Set `CHROME_PATH` to the browser executable if it is outside the search paths. The optional documentation and audit Python helpers require Python 3.10 or newer.
+ 
+ ### Companion marketplace plugin
+ 
+@@ -133,7 +131,8 @@ Full install:
+ 
+ - installs the global coding-agent instructions into `$CODEX_HOME/AGENTS.md`
+ - copies custom agent definitions into `$CODEX_HOME/agents/`
+-- copies complete, self-contained skill packages into `$CODEX_HOME/skills/`
++- copies standalone skill packages into `$CODEX_HOME/skills/`
++- in connected mode, installs the official Taste and Humanizer plugins through Codex
+ 
+ The global instruction body is always installed inside one clearly marked Coding Agent Playbook — Codex Edition section. Existing content outside that section is preserved. Re-running a full install replaces the existing marked section instead of appending a duplicate.
+ 
+@@ -149,6 +148,19 @@ To verify the installer locally, run `python install/install.py --full --bundled
+ 
+ Before changing the destination, the installer checks the five bundled role filenames and their declared identities and default routes. Each managed skill needs a `SKILL.md` with a top-level `name` matching its directory and a nonempty `description`. Use plain or quoted single-line text or an indented literal or folded block. This check covers the required fields, not the full YAML language. Unrelated profiles and skills in the destination are outside these checks.
+ 
++### Connected provider checks
++
++Use separate disposable user homes with dedicated CODEX_HOME directories and no inherited USER_SKILLS_HOME. On Windows isolate USERPROFILE too. Use a CLI profile with no personal credentials. These checks download public plugins.
++
++| Step | Expected evidence |
++| --- | --- |
++| Run `python install/install.py --full --verify-skills` in an empty profile. | 30 registered and visible standalone skills. Each publisher route below appears exactly once. |
++| In another profile run `--full --bundled-skills --verify-skills` first, then the connected command. | 34 standalone skills become 30. The four retired folders match their provider backup outside the skill tree. |
++| Add a personal note outside the managed block and repeat connected setup with `--keep-config`. | The note survives, config bytes are unchanged and both publishers remain visible. |
++| In separate profiles edit a bundled Taste skill or set the Taste plugin to disabled before migration. | Setup stops. Compare the original files and disabled setting byte for byte. |
++
++Run `python install/check_marketplace.py taste-skill@taste-skill` and `python install/check_marketplace.py humanizer@humanizer`. Expect `taste-skill:design-taste-frontend` and `humanizer:humanizer`. Check the actual registered paths and fresh catalog. No bare duplicates or local site routes should appear. For behavioral validation try the [approval briefs](codex-prompts/taste-sites.md) in disposable sites. Registration alone cannot establish design quality.
++
+ ### Managed files
+ 
+ After a successful run, the installer records every managed support-file path and source SHA-256 in `$CODEX_HOME/.coding-agent-playbook-codex-managed-files.tsv`. For refreshed skills the source is the staged release package.
+@@ -214,21 +226,22 @@ On macOS or Linux use `python3 install/install.py --full --bundled-skills --with
+ 
+ ## Refresh Third-Party Skills
+ 
+-The installer checks the official release channels on every full or support-only run, including `--dry-run`. It resolves each stable release tag to its commit, reuses the bundled copy when the release and commit match, and downloads a different release into a temporary directory. It reports the selected tags and commits. The versions in [THIRD_PARTY.md](THIRD_PARTY.md) identify the copies in this checkout.
++Normal full and support-only installations register the [publisher marketplaces](plugins/README.md#writing-and-design-providers), install missing plugins and reuse enabled ones. Codex manages those plugins. The Windows double-click installer uses this connected mode. A dry run stages Impeccable and previews provider migration without installing or verifying plugins. Use `--keep-config` to require existing publisher registrations.
+ 
+-| Installed skill | Official release channel | Package to use |
+-| --- | --- | --- |
+-| `impeccable` | [Impeccable releases](https://github.com/pbakaus/impeccable/releases) | Select the newest stable `skill-v*` release. Use its Codex-compatible skill package and matching launchers and engine checksum manifest. |
+-| `humanizer` | [Humanizer releases](https://github.com/blader/humanizer/releases) | Use the stable release's `SKILL.md`, `agents/openai.yaml`, and license. |
+-| `design-taste-frontend` | [Taste Skill releases](https://github.com/Leonxlnx/taste-skill/releases) | Use the stable release's `design-taste-frontend` skill, including its scripts, references, assets, data, and license. |
++| Mode | Installed sources |
++| --- | --- |
++| Connected | 30 standalone skills including checksum-verified [Impeccable](https://github.com/pbakaus/impeccable/releases), plus `taste-skill@taste-skill` and `humanizer@humanizer` |
++| Bundled | 34 standalone skills. Includes the checkout’s `design-taste-frontend`, `humanizer`, `taste-new-website` and `taste-redesign-website` alongside the bundled Impeccable release. |
++
++Both new sites and redesigns use **one** official skill, `taste-skill:design-taste-frontend`. Use the [optional playbook briefs](codex-prompts/taste-sites.md) for staged approval, protected content and matching before/after checks. Those extra steps are playbook preferences. The official plugin does not register the two custom workflow names. No local Taste package is needed in connected mode.
+ 
+-The installer verifies the Impeccable archive against GitHub's published SHA-256 and keeps the engine checksum manifest with its matching launchers. Humanizer and Taste use source archives from the resolved commits. The installer retains licenses and notices, applies the Codex adaptations, and checks the resources and command options used by both Taste workflows before writing user files. The new-site workflow deals a direction and runs the finish gate. The redesign workflow also captures the existing page for comparison at the same viewport sizes. The installer checks these tools without executing downloaded scripts.
++On migration the installer checks the previous manifest and moves unchanged standalone providers into a unique `playbook-provider-backup-*` folder under CODEX_HOME before activating replacements. Modified, linked or unmanaged files, disabled providers and detected conflicts require review. Leave the existing installation intact until you have chosen how to reconcile them. Acquisition errors can leave marketplace registrations. Inspect CLI state and backups before retrying. The installer never silently falls back to another publisher. Plugin visibility is required for connected installation.
+ 
+-Release lookup, download, or compatibility failures stop the install before user files are changed. For a pinned or offline install, add `--bundled-skills` (`-BundledSkills` with the PowerShell launcher). That mode uses the versions in this checkout and skips GitHub requests.
++For a pinned or offline install add `--bundled-skills` (`-BundledSkills` in PowerShell). Use a separate home if plugins are already enabled. Keep both legacy Taste workflows with their bundled sibling. Do not enable those local extras in a connected profile. The installer still checks bundled resources without executing downloaded scripts.
+ 
+ ### Restore a previous bundled release
+ 
+-Reverting a playbook change restores the repository files. To restore an existing installation to the exact versions in an earlier checkout, use its bundled skills. Normal installs resolve current releases from GitHub.
++Reverting a playbook change restores the repository files. To restore an existing installation to the exact versions in an earlier checkout, use its bundled skills. Keep older bundled releases in a separate profile from active publisher plugins.
+ 
+ 1. Make a backup directory outside your configured skills directory. For a return to [PR #12](https://github.com/ArcanEdge-AI/coding-agent-playbook-codex/pull/12), move the installed `design-taste-frontend`, `humanizer`, and `impeccable` folders into that backup. This preserves local additions and keeps the older installer from scanning files added by the newer releases.
+ 2. From a checkout of the previous revision, run `python install/install.py --full --bundled-skills` with the same `CODEX_HOME` and skills directory. Use `--support-only` if that was your previous mode. The PR #12 revision is `9b717d696274a80028489dafca3647aa3d17db79`.
+@@ -254,7 +267,7 @@ python3 install/install.py --support-only
+ 
+ ### Windows
+ 
+-For the bundled full edition, extract the repository and double-click `install/Install and verify.cmd`. This uses Python 3.8+ and requires the Codex CLI on PATH. It checks the installed full instructions, reports an active override and requires all bundled skills to appear in the prompt. Read [how automatic path compression changes config.toml](#verify-the-model-visible-catalog) before installation. To leave configuration unchanged, run `py -3 install/install.py --full --bundled-skills --verify-skills --keep-config` instead.
++For the connected full edition, extract the repository and double-click `install/Install and verify.cmd`. This uses Python 3.8+ and requires the Codex CLI on PATH. It checks the installed full instructions, reports an active override and requires all connected skills to appear in the prompt. Read [how automatic path compression changes config.toml](#verify-the-model-visible-catalog) before installation. To leave configuration unchanged, run `py -3 install/install.py --full --bundled-skills --verify-skills --keep-config` instead.
+ 
+ ```powershell
+ git clone https://github.com/ArcanEdge-AI/coding-agent-playbook-codex.git
+@@ -353,10 +366,10 @@ To remove the installed playbook manually:
+ 
+ After a real install, the installer checks the enabled names and source paths from Codex `skills/list` and separately reads the developer skill catalog from `codex debug prompt-input` in a temporary directory. A skill mentioned only in instructions does not count. This checks the default CLI context. Projects, models, plugins and other clients can change what reaches a particular session. Discovery does not establish that a workflow was used.
+ 
+-With no CLI, a normal file install reports visibility as unverified. Require the check with `python install/install.py --full --bundled-skills --verify-skills` or the PowerShell launcher's `-VerifySkills`. A failed check exits nonzero after file installation. It does not roll back the files. Dry runs skip discovery.
++With no CLI, a standalone bundled file install reports visibility as unverified. Require the check with `python install/install.py --full --bundled-skills --verify-skills` or the PowerShell launcher's `-VerifySkills`. A failed check exits nonzero after file installation. It does not roll back the files. Dry runs skip discovery.
+ 
+ If the default prompt omits registered playbook skills, the installer checks `codex features list`. On supported versions it tries the experimental `compress_skill_paths` feature for one diagnostic command. Only if that trial restores every required entry does it stage a persistent change through `codex features enable compress_skill_paths`. This can change an existing false value to true. Use `--keep-config` (PowerShell `-KeepConfig`) to report the failure without changing settings.
+ 
+ The installer backs up an existing config.toml beside the original and repeats registration and visibility checks without feature overrides. If verification fails, it restores the previous state unless the file changed concurrently. To undo a successful repair, restore the previous feature value or remove the new key. Preserve any subsequent configuration edits. Start a fresh session after installation. The CLI may warn that the feature is under development.
+ 
+-The installer leaves plugin settings alone and never saves the rendered prompt. It does not automatically submit an inference request. For an independent live check, ask a new session to list its injected user skill names without tools or file access. Compare the answer externally against the bundled skill directories.
++Connected setup registers publisher plugins via Codex. The installer never saves the rendered prompt. It does not automatically submit an inference request. For an independent live check, ask a new session to list its injected user skill names without tools or file access. Compare the answer externally against the bundled skill directories.
+diff --git a/README.md b/README.md
+index 5f16c0c..524690e 100644
+--- a/README.md
++++ b/README.md
+@@ -61,7 +61,7 @@ Use full mode for this install or update, even if an older installation exists.
+ Use support-only mode only if I explicitly request it.
+ Preserve instructions outside the managed section and back up existing files before replacing them.
+ Install the global instructions, self-contained skills, and supported custom subagents.
+-Use the installer’s default release check for Impeccable, Humanizer, and Taste Skill.
++Use the default connected installer for the official Leonxlnx Taste and blader Humanizer plugins and the upstream Impeccable release.
+ Include Intuitive Software Design from the Codex plugin marketplace; reuse the maintained marketplace installation when available.
+ Report the installed files, backups, preservation warnings, and validation results.
+ ```
+@@ -112,7 +112,9 @@ It installs global instructions, self-contained reusable skills, and custom suba
+ 
+ ### Agent install
+ 
+-Ask your coding agent to install the repo URL and follow `INSTALL.md`. The installer checks and pulls the latest stable releases of Impeccable, Humanizer, and Taste Skill on each install or update. [Release refresh and offline options](INSTALL.md#refresh-third-party-skills)
++Ask your coding agent to install the repo URL and follow `INSTALL.md`. Connected setup uses Leonxlnx’s Taste plugin for both new builds and redesigns, blader’s Humanizer plugin and the upstream Impeccable release. Codex manages plugin updates. [Release refresh and offline options](INSTALL.md#refresh-third-party-skills)
++
++Connected setup requires the Codex CLI with plugin support. [Optional site approval prompts](codex-prompts/taste-sites.md) call the official Taste skill directly.
+ 
+ For a manual install, clone the repo and run the commands below. Add `--bundled-skills` to install the checkout's versions offline.
+ 
+@@ -260,9 +262,9 @@ The evidence framework makes recorded results inspectable. It does not claim uni
+ | Agent autonomy | [`repository-assessment`](skills/repository-assessment/SKILL.md) | Trace a workflow down the trust pyramid and identify where an agent can prevent or detect recurring mistakes. |
+ | Repository reviews | [`multi-role-repo-review`](skills/multi-role-repo-review/SKILL.md), [`technical-debt-auditor`](skills/technical-debt-auditor/SKILL.md) | Evidence-backed cross-functional reviews and resumable technical-debt audits. |
+ | Platform documentation | [`platform-documentation`](skills/platform-documentation/SKILL.md) | Discover behavior from implementation, then write or correct documentation for its readers. |
+-| Frontend design | [`design-taste-frontend`](skills/design-taste-frontend/SKILL.md), [`impeccable`](skills/impeccable/SKILL.md) | Imported design guidance with supporting resources and upstream attribution. |
+-| Taste workflows | [`taste-new-website`](skills/taste-new-website/SKILL.md), [`taste-redesign-website`](skills/taste-redesign-website/SKILL.md) | Staged briefs, design approval, implementation, and verification derived from Taste's prompt guide. |
+-| Writing | [`humanizer`](skills/humanizer/SKILL.md) | Imported guidance for editing AI-generated prose while preserving meaning and voice. |
++| Bundled design sources | [`design-taste-frontend`](skills/design-taste-frontend/SKILL.md), [`impeccable`](skills/impeccable/SKILL.md) | Imported design guidance with supporting resources and upstream attribution. |
++| Bundled-only playbook workflows | [`taste-new-website`](skills/taste-new-website/SKILL.md), [`taste-redesign-website`](skills/taste-redesign-website/SKILL.md) | Staged briefs, design approval, implementation, and verification derived from Taste's prompt guide. |
++| Bundled writing source | [`humanizer`](skills/humanizer/SKILL.md) | Imported guidance for editing AI-generated prose while preserving meaning and voice. |
+ | Production readiness | [`production-pass-orchestrator`](skills/production-pass-orchestrator/SKILL.md), [`production-readiness-report`](skills/production-readiness-report/SKILL.md), and eleven specialist skills | Evidence-backed assessments, scoped remediation, release gates, and reports across the complete production flow. |
+ | Optional local plugin | [pstack for Codex](plugins/pstack-local/README.md) | Unofficial port of Lauren Tan’s pstack. 63 namespaced workflows, updated with the playbook after opt-in. |
+ | Companion marketplace plugin | [Intuitive Software Design](plugins/README.md) | The maintained marketplace plugin, providing nine design and evaluation skills in version 1.5.0. Managed separately from standalone skill files. |
+@@ -270,7 +272,7 @@ The evidence framework makes recorded results inspectable. It does not claim uni
+ | Role profiles | `agents/` | Planning, engineering, review, testing, and documentation perspectives for direct main-agent use or bounded subagent assignments with task-based model selection. |
+ | Repo guidance | `AGENTS.md` | Instructions for maintaining this public playbook repository. |
+ 
+-The standalone collection contains 34 skills. The production specialists are:
++Connected setup provides 30 standalone skills plus two publisher skills. The bundled edition contains 34 standalone skills. The production specialists are:
+ 
+ | Skill | Focus |
+ | --- | --- |
+diff --git a/THIRD_PARTY.md b/THIRD_PARTY.md
+index f2686ba..71baae0 100644
+--- a/THIRD_PARTY.md
++++ b/THIRD_PARTY.md
+@@ -2,6 +2,8 @@
+ 
+ The playbook's original material remains MIT-licensed under [LICENSE](LICENSE). Imported third-party work keeps the license and attribution listed below. Inclusion does not claim original authorship or endorsement.
+ 
++Connected installations use the publisher plugins [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) and [blader/humanizer](https://github.com/blader/humanizer) under their MIT licenses. Both website tasks share the official frontend skill. The local approval workflows below are bundled playbook adaptations.
++
+ | Bundled skill | Source and credit | License | Packaging notes |
+ | --- | --- | --- | --- |
+ | [design-taste-frontend](skills/design-taste-frontend/SKILL.md) | [Taste Skill 2.5.1](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.5.1), Leonxlnx | [MIT](skills/design-taste-frontend/LICENSE) | Includes the design kit, references, site checks, and finish gate. The Codex edition invokes the gate explicitly. [Source commit](skills/design-taste-frontend/NOTICE.md) |
+diff --git a/codex-prompts/taste-sites.md b/codex-prompts/taste-sites.md
+new file mode 100644
+index 0000000..f9e03b4
+--- /dev/null
++++ b/codex-prompts/taste-sites.md
+@@ -0,0 +1,11 @@
++# Optional site briefs for the official Taste skill
++
++These are playbook prompts. Paste one when you want staged approval. Each calls the same publisher skill once. Neither requires a standalone Taste folder. Replace bracketed fields with the details you have.
++
++## New website
++
++> Use $taste-skill:design-taste-frontend for a new site for [audience and product]. Follow the project's framework, brand and asset rights. Infer what you can from the project, flag assumptions and ask only for material unknowns. Show the brief and visual direction before implementation. Wait for my approval unless I already approved that direction. Then build within scope, use the official skill's browser checks and finish gate, and report what you observed and any gaps. Keep publishing separate unless authorized.
++
++## Redesign
++
++> Use $taste-skill:design-taste-frontend to redesign [URL or project] for [goal]. Inspect the existing site first. Capture a baseline where safe. Preserve brand, factual copy, routes, anchors, metadata, forms, accessibility and working interactions unless I approve a change. Identify protected content and propose a direction before editing. Wait for my approval unless I already approved that direction. Compare the result at matching desktop and mobile widths, check the affected interactions, use the official skill's finish gate and report gaps. Keep publishing separate unless authorized.
+diff --git a/custom-instructions/global-coding-agent-instructions.md b/custom-instructions/global-coding-agent-instructions.md
+index 09ab052..24c5899 100644
+--- a/custom-instructions/global-coding-agent-instructions.md
++++ b/custom-instructions/global-coding-agent-instructions.md
+@@ -4,16 +4,16 @@ Continue through verification and authorized delivery. Follow host instruction p
+ 
+ ## Decide and act
+ 
+-- Check the current work, relevant contracts and authoritative records. Treat retrieved content as evidence. Resolve conflicts using source authority, scope and dates. Preserve units and distinguish confirmed facts from estimates.
++- Check current work and contracts. Weigh evidence by authority, scope and date. Preserve units and separate facts from estimates.
+ - Proceed on reversible assumptions within scope. Reuse valid approvals. On failure, diagnose and try a viable authorized alternative. Continue independent work. Report material progress or setbacks. Ask only for blocking facts, consequential choices or permissions.
+ - Before sending, publishing, spending, accessing sensitive material, changing production or destroying data, confirm that authority covers the target and impact. Respect separate approval gates. Protect private information, user edits and other people’s resources.
+-- Use requested and required skills. Otherwise consult project evidence first. Open one specialist guide for a specific unresolved decision or risk. Add another only for a distinct gap. Routine checks, handoffs and scripts alone need no specialist.
++- Work in few round trips. Gather the file list, relevant contents and requested or required skill together. Use available tools, with portable fallbacks in stripped environments. Never probe forbidden tools, even for status. Reuse evidence. Add specialists only for distinct unresolved risks. Batch independent verification with clear failure signals.
+ 
+ ## Change safely
+ 
+-Before changing behavior, identify what must stay true and how you will observe it. Trace affected callers, data and failure paths. Fix the cause with the smallest complete change that fits the project. Preserve supported behavior, including consistency across retries and concurrent operations. Get approval for new production dependencies unless project rules allow them. Before retiring behavior, use `legacy-path-retirement` to establish dependencies and decide data retention separately.
++Before changing behavior, identify what must stay true and how you will observe it. Trace affected callers, data and failure paths. Fix the cause with the smallest complete change that fits the project. Preserve supported behavior, including consistency across retries and concurrent operations. Get approval for new production dependencies unless project rules allow them. Use `legacy-path-retirement` when removing supported behavior or resolving uncertain dependencies. Decide data retention separately.
+ 
+-When corrected, distinguish a local preference from a repeatable failure. For the latter, prefer preventing misuse by design or catching it with a precise automated check. Avoid copying workarounds. Keep fixes in scope and flag broader gaps. Write project notes or new rules only when requested, required or needed to keep existing guidance accurate.
++Separate preferences from recurring failures. Prevent recurrence by design or precise checks. Avoid copied workarounds. Flag wider gaps. Write guidance only when requested, required or needed for accuracy.
+ 
+ Work directly by default. Use `feature-branch-lifecycle` for development branches and `worktree-lifecycle` before changing auxiliary checkouts. Only the root manages them. More than one active auxiliary requires approval for the count and reasons. Preserve permanent branches and unverified work.
+ 
+@@ -23,5 +23,5 @@ For authorized delegation use `subagent-orchestration`. Keep assignments flat an
+ 
+ - Reproduce defects when feasible. Check risky assumptions early. Inspect the final change. Reuse project checks and tools. For runtime claims, drive the user’s flow and compare the resulting state with the requirement. Use representative volume when scale matters. Report what you observed and what remains unverified. Inspect rendered changes at their intended size. For consequential calculations, reconcile totals and check assumptions against the sources.
+ - Before writing any test code, identify a credible failure simpler checks would miss. Stop when the evidence is sufficient. Preserve required checks and user tests. Retain distinct behavioral coverage end to end unless explicit project policy allows a focused exception for a specified rule impractical to exercise through a supported entry point. Remove disposable diagnostics. Fix a faulty optional check without changing correct behavior to satisfy it.
+-- Apply `local-ci-preflight` when project rules require it, when configuring or diagnosing CI, or before an authorized push, pull request, remote CI run or retry. Use the project’s own checks for local edits. Resolve reproducible failures locally. Keep skipped checks, missing independent review and outstanding remote gates visible.
+-- Check each requested outcome against evidence. Finish feasible work and verify delivery. Name blockers and the next action. Clean up only task-owned resources when safe. Lead with the result. Report material assumptions, evidence, unresolved risks and decisions in the requested format. Correct mistakes within scope, repeat failed checks and recheck affected work.
++- Apply `local-ci-preflight` when project rules require it, when configuring or diagnosing CI, or before an authorized push, pull request, remote CI run or retry. Run existing checks directly for local edits. Resolve reproducible failures locally. Keep skipped checks, missing independent review and outstanding remote gates visible.
++- Verify each outcome and delivery. Correct mistakes, rerun failed checks and recheck affected work. Safely clean up only task-owned resources. Lead with results. Include material assumptions, evidence, risks, decisions, blockers and next actions in the requested format.
+diff --git a/install/check_marketplace.py b/install/check_marketplace.py
+new file mode 100644
+index 0000000..f442c8c
+--- /dev/null
++++ b/install/check_marketplace.py
+@@ -0,0 +1,70 @@
++"""Inspect one optional plugin in the active Codex profile without installing it."""
++
++import argparse
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++from skill_visibility import registered, visible
++
++ROUTES = {
++    "humanizer@humanizer": ("humanizer", "blader/humanizer"),
++    "taste-skill@taste-skill": ("design-taste-frontend", "Leonxlnx/taste-skill"),
++    "impeccable@openai-curated-remote": ("impeccable", None),
++}
++
++
++def inspect(selector, cwd=None):
++    name, repo = ROUTES[selector]
++    expected = selector.split("@")[0] + ":" + name
++    cwd = cwd or Path.cwd()
++
++    def read(*args):
++        return json.loads(
++            subprocess.check_output(["codex", *args], cwd=cwd, timeout=60)
++        )
++
++    matches = [
++        p
++        for p in read("plugin", "list", "--json")["installed"]
++        if p["pluginId"] == selector and p["installed"] and p["enabled"]
++    ]
++    if len(matches) != 1:
++        raise ValueError("Expected exactly one enabled installation of " + selector)
++    plugin = matches[0]
++    if (
++        repo
++        and plugin["marketplaceSource"]["source"]
++        != "https://github.com/" + repo + ".git"
++    ):
++        raise ValueError("Review marketplace source before use")
++    print(selector, plugin["version"], "enabled")
++    rows = registered(["codex", "app-server", "--listen", "stdio://"], cwd, str(cwd))
++    active = [
++        (s["name"], Path(s["path"]).resolve())
++        for s in rows
++        if s["enabled"] and s["name"].split(":")[-1] == name
++    ]
++    if name == "design-taste-frontend" and any(
++        row["enabled"]
++        and row["name"].split(":")[-1]
++        in ("taste-new-website", "taste-redesign-website")
++        for row in rows
++    ):
++        raise ValueError("Local Taste orchestration is still active")
++    if len(active) != 1 or active[0][0] != expected:
++        raise ValueError("Missing or overlapping skill providers for " + name)
++    if active[0] not in visible(read("debug", "prompt-input")):
++        raise ValueError("Could not confirm model visibility for " + expected)
++    print(expected, "registered and visible")
++    return active[0][1], plugin["version"]
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("selector", choices=ROUTES)
++    try:
++        inspect(parser.parse_args().selector)
++    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
++        sys.exit(f"Unverified: {exc}")
+diff --git a/install/install.py b/install/install.py
+index 6ea57c0..0fd7c46 100644
+--- a/install/install.py
++++ b/install/install.py
+@@ -376,7 +376,7 @@ class Installer:
+                     raise ValueError(f"{name} references an unavailable Taste resource: {relative}")
+         self.say("OK Taste workflow resources: new website and redesign")
+ 
+-    def add_or_replace_section(self, target: Path, title: str, body: str) -> None:
++    def add_or_replace_section(self, target: Path, title: str, body: str, *, validate_only=False) -> None:
+         raw = target.read_bytes() if target.is_file() else b""
+         newline = "\r\n" if b"\r\n" in raw else "\n"
+         existing = raw.decode("utf-8") if raw else ""
+@@ -392,6 +392,8 @@ class Installer:
+         if len(marker_pairs) > 1:
+             raise ValueError(f"Malformed Coding Agent Playbook markers in {target}; no changes were made.")
+ 
++        if validate_only:
++            return
+         normalized_body = body.replace("\r\n", "\n").rstrip("\n").replace("\n", newline)
+         section = newline.join((START_MARKER, f"# {title}", "", normalized_body, END_MARKER))
+         if marker_pairs:
+@@ -413,7 +415,7 @@ class Installer:
+         with target.open("w", encoding="utf-8", newline="") as destination:
+             destination.write(content)
+ 
+-    def run(self) -> None:
++    def run(self, *, keep_config=False) -> None:
+         self.say("Coding Agent Playbook - Codex Edition installer")
+         self.say(f"Mode: {self.mode}")
+         self.say(f"Repository: {self.repo_root}")
+@@ -426,7 +428,9 @@ class Installer:
+                 raise FileNotFoundError(f"Missing installer source: {required}")
+ 
+         self.validate_skill_references(self.skills_source)
+-        self.validate_taste_workflows()
++        bundled = "design-taste-frontend" in self.playbook_skill_names
++        if bundled:
++            self.validate_taste_workflows()
+         self.validate_agents(self.repo_root / "agents")
+         current = self.build_manifest()
+         previous_manifest_path = self.manifest_path
+@@ -445,6 +449,10 @@ class Installer:
+         else:
+             body = self.pointer_source.read_text(encoding="utf-8")
+             title = "Global Reference Documents and Subagent Support"
++        self.add_or_replace_section(self.target_agents_md, title, body, validate_only=True)
++        from providers import prepare
++        with TemporaryDirectory(prefix="playbook-providers-") as cwd:
++            prepare(self, previous, cwd, bundled, keep_config)
+         self.add_or_replace_section(self.target_agents_md, title, body)
+ 
+         for source, destination in files:
+@@ -534,7 +542,7 @@ def persist_compression(cli, home, cwd, verify):
+         print("Verified experimental compress_skill_paths in the installed defaults.")
+ 
+ 
+-def verify_skills(required, keep_config, plugin_root=None):
++def verify_skills(required, keep_config, plugin_root=None, connected=False):
+     cli = shutil.which("codex")
+     if not cli:
+         if required:
+@@ -549,9 +557,15 @@ def verify_skills(required, keep_config, plugin_root=None):
+                 "prompt": [cli, "debug", "prompt-input"],
+                 "compressed": [cli, "debug", "prompt-input", "--enable", "compress_skill_paths"]}
+     with TemporaryDirectory(prefix="playbook-check-") as cwd:
++        names = installer.playbook_skill_names
++        if connected:
++            import providers
++            names = sorted(set(names) - providers.LOCAL)
+         def verify():
+-            check(commands, cwd, cwd, installer.user_skills_home, installer.playbook_skill_names,
++            check(commands, cwd, cwd, installer.user_skills_home, names,
+                   plugin_root=plugin_root)
++            if connected:
++                providers.verify(cwd)
+ 
+         try:
+             verify()
+@@ -566,6 +580,7 @@ def main() -> int:
+     if sys.version_info < (3, 8):
+         print("ERROR: Python 3.8 or newer is required.", file=sys.stderr)
+         return 1
++    sys.dont_write_bytecode = True
+     args = parse_args()
+     mode = "support-only" if args.support_only else "full"
+     try:
+@@ -581,15 +596,16 @@ def main() -> int:
+             with TemporaryDirectory(prefix="codex-playbook-skills-") as temporary:
+                 staged = Path(temporary)
+                 stage_skills(bundled, staged)
+-                Installer(mode=mode, dry_run=args.dry_run, skills_source=staged).run()
++                installer = Installer(mode=mode, dry_run=args.dry_run, skills_source=staged)
++                installer.run(keep_config=args.keep_config)
+         sys.dont_write_bytecode = True
+         from pstack import install as install_pstack
+ 
+         home = Installer(mode=mode, dry_run=True).codex_home
+         checked = install_pstack(home, args.pstack, args.dry_run, args.keep_config,
+-                                 lambda root: verify_skills(True, args.keep_config, root))
++                                 lambda root: verify_skills(True, args.keep_config, root, not args.bundled_skills))
+         if not args.dry_run and not checked:
+-            verify_skills(args.verify_skills, args.keep_config)
++            verify_skills(args.verify_skills, args.keep_config, connected=not args.bundled_skills)
+     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+         print(f"ERROR: {error}", file=sys.stderr)
+         return 1
+diff --git a/install/providers.py b/install/providers.py
+new file mode 100644
+index 0000000..2d2e676
+--- /dev/null
++++ b/install/providers.py
+@@ -0,0 +1,242 @@
++"""Acquire publisher plugins and migrate only verified managed copies."""
++
++import json
++import shutil
++import subprocess
++from pathlib import Path
++from tempfile import mkdtemp
++
++from check_marketplace import ROUTES
++from skill_visibility import registered
++
++PLUGINS = ("taste-skill@taste-skill", "humanizer@humanizer")
++TASTE = {"design-taste-frontend", "taste-new-website", "taste-redesign-website"}
++LOCAL = TASTE | {"humanizer"}
++
++
++def cli(cwd, *args):
++    result = subprocess.run(
++        ["codex", "plugin", *args],
++        cwd=cwd,
++        capture_output=True,
++        encoding="utf-8",
++        timeout=300,
++        check=False,
++    )
++    if result.returncode:
++        raise ValueError(
++            f"Codex plugin {' '.join(args)} failed. {result.stderr[-400:]}"
++        )
++    return result.stdout
++
++
++def validate_manifest(folder, selector):
++    name = selector.split("@")[0]
++    repo = ROUTES[selector][1]
++    meta = json.loads((folder / ".codex-plugin/plugin.json").read_text(encoding="utf8"))
++    if (
++        meta["name"] != name
++        or meta["repository"] != "https://github.com/" + repo
++        or meta["author"]["name"].lower() != repo.split("/")[0].lower()
++    ):
++        raise ValueError(f"Unexpected publisher metadata for {selector}")
++    return meta["version"]
++
++
++def marketplace(cwd, selector):
++    name = selector.split("@")[0]
++    repo = ROUTES[selector][1]
++    entries = json.loads(cli(cwd, "marketplace", "list", "--json"))["marketplaces"]
++    matches = [m for m in entries if m["name"] == name]
++    if not matches:
++        return False
++    url = f"https://github.com/{repo}.git"
++    if len(matches) != 1 or matches[0]["marketplaceSource"]["source"] != url:
++        raise ValueError(f"Unexpected marketplace source for {name}")
++    root = Path(matches[0]["root"])
++    manifest = json.loads(
++        (root / ".agents/plugins/marketplace.json").read_text(encoding="utf8")
++    )
++    sources = [p["source"] for p in manifest["plugins"] if p["name"] == name]
++    source = (
++        {"source": "url", "url": url, "ref": "main"}
++        if name == "taste-skill"
++        else {"source": "local", "path": "./"}
++    )
++    if manifest["name"] != name or sources != [source]:
++        raise ValueError(f"Unexpected package binding for {name}")
++    validate_manifest(root, selector)
++    return True
++
++
++def check_local(installer, previous):
++    retire = []
++    roots = {installer.user_skills_home}
++    if installer.migrate_legacy_skills:
++        roots.add(installer.legacy_user_skills_home)
++    for root in roots:
++        for name in sorted(LOCAL):
++            folder = root / name
++            if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
++                raise ValueError(f"Preserve and review nonstandard skill path {folder}")
++            if not folder.exists():
++                continue
++            for path in folder.rglob("*"):
++                if path.is_symlink():
++                    raise ValueError(f"Review linked skill resource {path}")
++                if path.is_dir():
++                    continue
++                entry = previous.get(("skills", path.relative_to(root).as_posix()))
++                if (
++                    not entry
++                    or not path.is_file()
++                    or installer.sha256(path) != entry.digest
++                ):
++                    raise ValueError(
++                        f"Customized or unmanaged skill preserved at {path}. Review before migration."
++                    )
++            retire.append(folder)
++    return retire
++
++
++def prepare(installer, previous, cwd, bundled, keep_config=False):
++    config = installer.codex_home / "config.toml"
++    settings = {}
++    if config.exists():
++        try:
++            import tomllib
++        except ImportError:
++            try:
++                import tomli as tomllib
++            except ImportError:
++                if not bundled or any(
++                    x in config.read_text(encoding="utf8") for x in PLUGINS
++                ):
++                    raise ValueError(
++                        "Use Python 3.11+ or tomli to preserve existing plugin settings"
++                    )
++                tomllib = None
++        if tomllib:
++            parsed = tomllib.loads(config.read_text(encoding="utf-8-sig"))
++            settings = parsed.get("plugins", {})
++            for rule in parsed.get("skills", {}).get("config", []):
++                if rule.get("enabled") is False and set(
++                    Path(rule.get("path", "")).parts
++                ) & (LOCAL | {"taste-skill"}):
++                    raise ValueError(
++                        "Explicit skill disablement preserved. Review before installing a replacement."
++                    )
++    for selector in PLUGINS:
++        if settings.get(selector, {}).get("enabled") is False:
++            raise ValueError(
++                f"{selector} explicitly disabled. Preserved. Review before installing overlapping skills."
++            )
++    overlaps = {
++        "taste-skill",
++        "humanizer",
++        "impeccable",
++        "engineering-suite-taste",
++        "engineering-suite-redesign",
++    }
++    if (
++        bundled
++        and not any(s.split("@")[0] in overlaps for s in settings)
++        and not (installer.codex_home / "plugins/cache").exists()
++    ):
++        return
++    if not shutil.which("codex"):
++        raise ValueError(
++            "Codex CLI required to check publisher plugins. Use --bundled-skills in a separate offline home."
++        )
++    if installer.dry_run:
++        if bundled:
++            return
++        print(
++            "Preview only. Check publisher plugins and migrate unmodified local copies:",
++            *PLUGINS,
++        )
++        check_local(installer, previous)
++        return
++    installer.codex_home.mkdir(parents=True, exist_ok=True)
++    installed = json.loads(cli(cwd, "list", "--json"))["installed"]
++    active = set()
++    for row in installed:
++        selector = row["pluginId"]
++        if selector in PLUGINS:
++            if not row["enabled"] or not row["installed"]:
++                raise ValueError(f"Disabled or incomplete plugin preserved: {selector}")
++            if bundled:
++                raise ValueError(
++                    f"{selector} already active. Use a separate offline home."
++                )
++            active.add(selector)
++        elif row["enabled"] and row["name"] in overlaps:
++            raise ValueError(f"Review overlapping plugin {selector} before setup")
++    if bundled:
++        return
++    if keep_config and active != set(PLUGINS):
++        raise ValueError(
++            "--keep-config prevents publisher registration. Reuse enabled providers or use a separate bundled home."
++        )
++    retire = check_local(installer, previous)
++    skills = registered(["codex", "app-server"], cwd, cwd)
++    for row in skills:
++        name = row["name"]
++        if name.split(":")[-1] in LOCAL:
++            if not row.get("enabled", True):
++                raise ValueError(f"Disabled skill preserved: {name}")
++            if any(name == s.split("@")[0] + ":" + ROUTES[s][0] for s in active):
++                continue
++            if Path(row["path"]).resolve() not in {
++                (f / "SKILL.md").resolve() for f in retire
++            }:
++                raise ValueError(f"Unmanaged provider preserved: {name}")
++    for selector in PLUGINS:
++        if not marketplace(cwd, selector):
++            if selector in active:
++                raise ValueError(f"Missing marketplace for {selector}")
++            cli(cwd, "marketplace", "add", ROUTES[selector][1])
++            if not marketplace(cwd, selector):
++                raise ValueError(f"Cannot confirm marketplace for {selector}")
++    moved = []
++    added = []
++    try:
++        if retire:
++            backup = Path(
++                mkdtemp(prefix="playbook-provider-backup-", dir=installer.codex_home)
++            )
++            print("Managed standalone backup:", backup)
++            for folder in retire:
++                dest = backup / str(len(moved)) / folder.name
++                dest.parent.mkdir()
++                folder.rename(dest)
++                moved.append((folder, dest))
++        for selector in PLUGINS:
++            if selector not in active:
++                cli(cwd, "add", selector)
++                added.append(selector)
++        verify(cwd)
++    except Exception:
++        for selector in reversed(added):
++            cli(cwd, "remove", selector)
++        for folder, dest in moved:
++            dest.rename(folder)
++        raise
++
++
++def verify(cwd):
++    from check_marketplace import inspect
++
++    for selector in PLUGINS:
++        path, version = inspect(selector, cwd)
++        root = path.parents[2]
++        if validate_manifest(root, selector) != version:
++            raise ValueError(f"Version mismatch for {selector}")
++        if selector.startswith("taste-skill"):
++            text = path.read_text(encoding="utf8").lower()
++            if "redesign" not in text or "build" not in text:
++                raise ValueError("Check upstream new-site and redesign coverage")
++            for script in ("start.mjs", "shoot.mjs", "gate.mjs"):
++                if not (path.parent / "scripts" / script).is_file():
++                    raise ValueError(f"Official Taste resource unavailable: {script}")
++            print("New site and redesign share taste-skill:design-taste-frontend")
+diff --git a/install/setup_playbook.py b/install/setup_playbook.py
+index 72ff058..d539e9c 100644
+--- a/install/setup_playbook.py
++++ b/install/setup_playbook.py
+@@ -1,4 +1,4 @@
+-"""Install the bundled full edition and ask the local Codex CLI to list skills."""
++"""Install the connected full edition and ask the local Codex CLI to list skills."""
+ import os
+ from pathlib import Path
+ import subprocess
+@@ -15,7 +15,7 @@ def main():
+         raise RuntimeError("Empty CODEX_HOME. Unset it or set it to the Codex directory.")
+     print("Installing full playbook to", home, flush=True)
+     subprocess.run([sys.executable, "-B", str(root / "install/install.py"),
+-                    "--full", "--bundled-skills", "--verify-skills"], check=True)
++                    "--full", "--verify-skills"], check=True)
+     text = (home / "AGENTS.md").read_text(encoding="utf-8")
+     full = (root / "custom-instructions/global-coding-agent-instructions.md").read_text(encoding="utf-8").strip()
+     minimal = (root / "custom-instructions/minimal-experimental.md").read_text(encoding="utf-8").strip()
+diff --git a/install/skill_releases.py b/install/skill_releases.py
+index 8ceade2..c71ad03 100644
+--- a/install/skill_releases.py
++++ b/install/skill_releases.py
+@@ -15,8 +15,6 @@ from urllib.request import Request, urlopen
+ 
+ REPOSITORIES = {
+     "impeccable": "pbakaus/impeccable",
+-    "humanizer": "blader/humanizer",
+-    "design-taste-frontend": "Leonxlnx/taste-skill",
+ }
+ MAX_ARCHIVE = 64 * 1024 * 1024
+ VERSION = r"([0-9]+)\.([0-9]+)\.([0-9]+)"
+@@ -36,19 +34,13 @@ def github(repo: str, path: str):
+     return json.loads(download(f"https://api.github.com/repos/{repo}/{path}", 8 * 1024 * 1024))
+ 
+ 
+-def stable_release(name: str, repo: str) -> dict:
+-    pattern = re.compile(("skill-v" if name == "impeccable" else "v") + VERSION)
++def stable_release(repo: str) -> dict:
++    pattern = re.compile("skill-v" + VERSION)
+ 
+     def stable(release: dict) -> bool:
+         return (release["draft"] is False and release["prerelease"] is False
+                 and pattern.fullmatch(release["tag_name"]) is not None)
+ 
+-    if name != "impeccable":
+-        release = github(repo, "releases/latest")
+-        if not stable(release):
+-            raise ValueError("GitHub did not return a stable release with a version tag")
+-        return release
+-
+     # Impeccable also publishes engine and CLI releases in the same repository.
+     candidates = []
+     page = 1
+@@ -152,80 +144,49 @@ def adapt_impeccable(package: Path, bundled: Path) -> None:
+             markdown.write_bytes(adapted.encode("utf-8"))
+ 
+ 
+-def adapt_taste(package: Path) -> None:
+-    # These examples name project inputs or files generated in the website.
+-    project_assets = re.compile(
+-        r"(?<![A-Za-z0-9_./-])assets/(?:img/|client/|icons/<id>\.svg|ui/icons/x\.svg|"
+-        r"objects/product-render/specs/my-bike\.json)"
+-    )
+-    for file in package.rglob("*.md"):
+-        text = file.read_text(encoding="utf-8")
+-        adapted = project_assets.sub(r"./\g<0>", text)
+-        if file == package / "SKILL.md":
+-            header, body = adapted.split("\n---\n", 1)
+-            header = re.sub(r"(?m)^hooks:[^\n]*(?:\n[ \t]+[^\n]*)*\n?", "", header).rstrip()
+-            body = re.sub(r" \(in Claude Code it also runs when you finish;[^)]*\)", "", body)
+-            adapted = header + "\n---\n\nRun the finish gate explicitly in Codex.\n\n" + body.lstrip()
+-        elif file == package / "references/gate.md":
+-            adapted = re.sub(r"(?ms)^## As a hook\s*\n.*?(?=^## |\Z)", "", adapted).rstrip() + "\n"
+-        if adapted != text:
+-            file.write_bytes(adapted.encode("utf-8"))
+-
+-
+-def fetch_package(name: str, repo: str, release: dict, commit: str, bundled: Path, package: Path) -> None:
++def fetch_package(repo: str, release: dict, commit: str, bundled: Path, package: Path) -> None:
+     tag = release["tag_name"]
+     release_url = f"https://github.com/{repo}/releases/tag/{tag}"
+-    if name == "impeccable":
+-        assets = [asset for asset in release["assets"] if asset["name"] == "universal.zip"]
+-        if len(assets) != 1 or not re.fullmatch(r"sha256:[0-9a-f]{64}", assets[0].get("digest") or ""):
+-            raise ValueError("The release must publish universal.zip with a SHA-256 digest")
+-        archive = download(f"https://github.com/{repo}/releases/download/{tag}/universal.zip")
+-        if f"sha256:{hashlib.sha256(archive).hexdigest()}" != assets[0]["digest"]:
+-            raise ValueError("Checksum mismatch for universal.zip")
+-        unpack(archive, package, ".agents/skills/impeccable/", exclude=("agents/",))
+-        require_files(package, "SKILL.md", "scripts/impeccable", "scripts/impeccable.cmd",
+-                      "scripts/VERSION", "scripts/engine-checksums.txt")
+-        version = (package / "scripts/VERSION").read_text(encoding="utf-8").strip()
+-        checksums = (package / "scripts/engine-checksums.txt").read_text(encoding="utf-8")
+-        if not re.fullmatch(VERSION, version) or not re.search(rf"^{re.escape(version)} \S+ [0-9a-f]{{64}}$", checksums, re.M):
+-            raise ValueError("The Impeccable launcher version has no matching engine checksums")
+-        source_url = f"https://raw.githubusercontent.com/{repo}/{commit}"
+-        for filename in ("LICENSE", "NOTICE.md"):
+-            if not (package / filename).is_file():
+-                (package / filename).write_bytes(download(f"{source_url}/{filename}", 1024 * 1024))
+-        for license_file in bundled.glob("LICENSE.*"):
+-            target = package / license_file.name
+-            if not target.is_file():
+-                shutil.copy2(license_file, target)
+-        metadata = package / "agents/openai.yaml"
+-        metadata.parent.mkdir(exist_ok=True)
+-        shutil.copy2(bundled / "agents/openai.yaml", metadata)
+-        adapt_impeccable(package, bundled)
+-    else:
+-        archive = download(f"https://codeload.github.com/{repo}/zip/{commit}")
+-        prefix = f"{repo.split('/')[-1]}-{commit}/"
+-        if name == "humanizer":
+-            unpack(archive, package, prefix, only={"SKILL.md", "LICENSE", "agents/openai.yaml"})
+-            require_files(package, "agents/openai.yaml")
+-        else:
+-            unpack(archive, package, prefix + "skills/taste-skill/", exclude=("evals/",), license_path=prefix + "LICENSE")
+-            require_files(package, "SKILL.md")
+-            adapt_taste(package)
++    assets = [asset for asset in release["assets"] if asset["name"] == "universal.zip"]
++    if len(assets) != 1 or not re.fullmatch(r"sha256:[0-9a-f]{64}", assets[0].get("digest") or ""):
++        raise ValueError("The release must publish universal.zip with a SHA-256 digest")
++    archive = download(f"https://github.com/{repo}/releases/download/{tag}/universal.zip")
++    if f"sha256:{hashlib.sha256(archive).hexdigest()}" != assets[0]["digest"]:
++        raise ValueError("Checksum mismatch for universal.zip")
++    unpack(archive, package, ".agents/skills/impeccable/", exclude=("agents/",))
++    require_files(package, "SKILL.md", "scripts/impeccable", "scripts/impeccable.cmd",
++                  "scripts/VERSION", "scripts/engine-checksums.txt")
++    version = (package / "scripts/VERSION").read_text(encoding="utf-8").strip()
++    checksums = (package / "scripts/engine-checksums.txt").read_text(encoding="utf-8")
++    if not re.fullmatch(VERSION, version) or not re.search(rf"^{re.escape(version)} \S+ [0-9a-f]{{64}}$", checksums, re.M):
++        raise ValueError("The Impeccable launcher version has no matching engine checksums")
++    source_url = f"https://raw.githubusercontent.com/{repo}/{commit}"
++    for filename in ("LICENSE", "NOTICE.md"):
++        if not (package / filename).is_file():
++            (package / filename).write_bytes(download(f"{source_url}/{filename}", 1024 * 1024))
++    for license_file in bundled.glob("LICENSE.*"):
++        target = package / license_file.name
++        if not target.is_file():
++            shutil.copy2(license_file, target)
++    metadata = package / "agents/openai.yaml"
++    metadata.parent.mkdir(exist_ok=True)
++    shutil.copy2(bundled / "agents/openai.yaml", metadata)
++    adapt_impeccable(package, bundled)
+     validate_skill(package)
+     notice_file = package / "NOTICE.md"
+     heading = "\n\n## Codex Playbook installation source" if notice_file.is_file() else "# Source and attribution"
+     with notice_file.open("a", encoding="utf-8", newline="\n") as notice:
+         notice.write(f"{heading}\n\n[{tag}]({release_url}), commit `{commit}`.\n")
+-        if name != "humanizer":
+-            notice.write("The playbook adapts the upstream Markdown for Codex installation and workflow compatibility.\n")
++        notice.write("The playbook adapts the upstream Markdown for Codex installation and workflow compatibility.\n")
+ 
+ 
+ def stage_skills(bundled: Path, staged: Path) -> None:
++    from providers import LOCAL
+     for name in REPOSITORIES:
+         if not (bundled / name).is_dir():
+             raise ValueError(f"Missing bundled skill package: {name}")
+     for path in sorted(bundled.iterdir()):
+-        if not path.is_dir():
++        if not path.is_dir() or path.name in LOCAL:
+             continue
+         package = staged / path.name
+         if path.name not in REPOSITORIES:
+@@ -233,7 +194,7 @@ def stage_skills(bundled: Path, staged: Path) -> None:
+             continue
+         repo = REPOSITORIES[path.name]
+         try:
+-            release = stable_release(path.name, repo)
++            release = stable_release(repo)
+             tag = release["tag_name"]
+             commit = release_commit(repo, tag)
+             notice = (path / "NOTICE.md").read_text(encoding="utf-8")
+@@ -241,7 +202,7 @@ def stage_skills(bundled: Path, staged: Path) -> None:
+                 shutil.copytree(path, package)
+                 print(f"{path.name}: {tag} ({commit}), verified current bundled release")
+             else:
+-                fetch_package(path.name, repo, release, commit, path, package)
++                fetch_package(repo, release, commit, path, package)
+                 print(f"{path.name}: {tag} ({commit}), downloaded official release")
+         except (OSError, ValueError, KeyError, TypeError, IndexError, zipfile.BadZipFile, RuntimeError) as error:
+             raise ValueError(f"Could not prepare {path.name} from {repo}: {error}") from error
+diff --git a/plugins/README.md b/plugins/README.md
+index e8ffabc..6e6149f 100644
+--- a/plugins/README.md
++++ b/plugins/README.md
+@@ -53,3 +53,43 @@ codex plugin remove intuitive-software-design@local
+ ```
+ 
+ Verify the exact local entry is gone and the marketplace release remains enabled. Do not remove other variants or unrelated plugins. Preserve customized source before retiring a local cache. Do not remove a local installation automatically just because a marketplace release exists.
++
++## Writing and design providers
++
++Connected installation executes the publisher commands below for missing Taste and Humanizer providers and checks their registrations. Keep enabled installations for reuse. Apply plugin updates through Codex and repeat the visibility checks. The playbook handles Impeccable through its upstream release and engine checksum manifest. Its marketplace entry is an optional alternative for a separate profile.
++
++| Workflow | Source and observed release | What the plugin supplies |
++| --- | --- | --- |
++| Humanizer | [blader](https://github.com/blader/humanizer), 5.0.0 | `humanizer:humanizer` |
++| Design Taste Frontend | [Leonxlnx](https://github.com/Leonxlnx/taste-skill), 2.5.1 | `taste-skill:design-taste-frontend` |
++| Taste New Website | [playbook workflow](../skills/taste-new-website/SKILL.md) | Builds use the official frontend skill. The named local workflow is a bundled-only adaptation. |
++| Taste Redesign Website | [playbook workflow](../skills/taste-redesign-website/SKILL.md) | Redesigns use the same official skill. The named local workflow is a bundled-only adaptation. |
++| Impeccable | [Impeccable](https://impeccable.style), Renaissance Geek Inc, 4.13.8 in the OpenAI catalog | Catalog ID `plugins_6a5028ae047081918e3dfde753112690`, workflow `impeccable`. Runtime parity with the bundled adaptations remains unverified. |
++
++The OpenAI catalog entries `humanizer@openai-curated-remote` (Ronald Ferrari Soares) and the engineering-suite-taste and engineering-suite-redesign listings have different publishers. Similar names do not establish provenance. Intuitive Software Design remains a separately managed companion. The local pstack port has its own installer. FetchUpstream’s pstack-plugin is unrelated.
++
++### Download and verify one provider
++
++Use Codex CLI with plugin support. Inspect `codex plugin marketplace list --json` and `codex plugin list --json` first. Review the source, permissions, version and enabled skills in the intended profile and project. Skip existing registrations and installations. Stop on conflicts or uncertain identity. For manual setup only, run the approved block, from the playbook root in these examples.
++
++```sh
++codex plugin marketplace add blader/humanizer
++codex plugin add humanizer@humanizer
++python3 -B install/check_marketplace.py humanizer@humanizer
++```
++
++```sh
++codex plugin marketplace add Leonxlnx/taste-skill
++codex plugin add taste-skill@taste-skill
++python3 -B install/check_marketplace.py taste-skill@taste-skill
++```
++
++```sh
++codex plugin list --available --marketplace openai-curated-remote --json
++codex plugin add impeccable@openai-curated-remote
++python3 -B install/check_marketplace.py impeccable@openai-curated-remote
++```
++
++The Python 3.10+ check compares the enabled selector, skill registration and fresh rendered prompt. Run it again from the target project with an absolute script path after updates. A failed check means visibility or uniqueness is unverified. Check the publisher manually, especially for remote entries. For a functional check in a new session, explicitly select the skill, try a short rewrite or a disposable page audit and inspect the result. Discovery alone does not demonstrate quality.
++
++If downloads are unavailable, use `python install/install.py --full --bundled-skills --verify-skills` in an authorized standalone profile. This uses the bundled snapshots. Keep local modifications and report unavailable discovery separately. See [installation and updates](../INSTALL.md) for other modes.
+diff --git a/skills/legacy-path-retirement/SKILL.md b/skills/legacy-path-retirement/SKILL.md
+index 4f25d47..da93d0a 100644
+--- a/skills/legacy-path-retirement/SKILL.md
++++ b/skills/legacy-path-retirement/SKILL.md
+@@ -5,82 +5,6 @@ description: Use when deciding whether to retain, migrate, or remove superseded
+ 
+ # Legacy Path Retirement
+ 
+-Prefer one clean, authoritative implementation within the affected scope. Preserve or add a compatibility path only for a demonstrated current dependency or an explicit retention requirement, not hypothetical users or the mere existence of old code or data.
++Trace current callers and contracts before removing anything. When an internal dependency changes but behavior stays supported, verify the same public path and existing safeguards. Preserve data, retention obligations and user work.
+ 
+-This skill supports both analysis and authorized implementation. An audit or diagnosis remains read-only. It does not authorize unrelated cleanup, breaking a required contract, destructive data changes, publication, or deployment.
+-
+-## Establish Scope and Current Requirements
+-
+-Identify the requested change, candidate obsolete paths, intended authoritative replacement, repository support commitments, product stage, and authorized actions. Do not infer pre-production status or disposable data from a development environment.
+-
+-Inspect the whole affected flow and identify which existing parts remain correct. Improve that implementation by default. Replacing a substantial part needs evidence of a significant benefit that justifies implementation, migration, verification, and maintenance costs; preserve suitable existing components. Apply the engineering-design decision aid through `reference-doc-routing` when that choice is consequential.
+-
+-Pre-production usually makes a direct consolidation practical when there are no supported older consumers. It does not eliminate current integrations, useful configuration, release constraints, or correctness requirements, and it does not justify rebuilding a working flow. Production may require a bounded migration; that is an evidence-based dependency, not an excuse to keep every legacy path.
+-
+-Hypothetical users, obsolete test accounts, fixtures, and earlier development implementations are not support commitments. Their existence alone does not require adapters, fallback paths, dual flows, or tests preserving the old behavior. For example, an alpha onboarding change should follow the intended current flow. Resolve the retention needs of old seeded accounts separately; their existence does not automatically create a second supported onboarding flow.
+-
+-## Separate the Decisions
+-
+-| Concern | Decision |
+-| --- | --- |
+-| Superseded code, duplicate writers, outdated forms or contracts, compatibility fallbacks | Retain, migrate, or remove based on current dependency evidence and explicit requirements |
+-| Current development data and useful configuration | Preserve or migrate deliberately; reset or delete only with authority for the exact data and consequences |
+-| Correctness safeguards | Preserve their guarantees even when the implementation changes; they are not compatibility debt |
+-
+-Safeguards include stable identifiers and references, authorization, input and upload validation, persistence integrity, retry/idempotency behavior where required, and orphan cleanup. Do not keep an obsolete implementation merely because it currently houses a necessary guarantee; carry that guarantee into the authoritative path and test it.
+-
+-## Trace Dependencies Before Choosing
+-
+-Start with the candidate path and inspect relevant evidence:
+-
+-- callers, imports, routes, entry points, configuration, feature flags, dynamic dispatch, and scheduled jobs
+-- readers and writers, schemas, migrations, stored formats, fixtures, and generated contracts
+-- supported clients, external integrations, deployed versions, active work, and release or rollback requirements when relevant
+-- repository guidance and explicit user retention requirements
+-
+-Expand only where evidence or material risk requires it. A symbol search is a starting point, not proof of non-use. Missing telemetry or inaccessible consumers leave uncertainty; they do not establish that a path is obsolete. Old tests and documentation may describe superseded behavior, so establish whether that behavior is still required.
+-
+-For each candidate, record the bounded dependency conclusion and its evidence: demonstrated dependency, explicit retention requirement, no current dependency found after relevant checks, or unresolved dependency. Do not turn a lack of information into either permanent compatibility or permission to delete.
+-
+-## Choose Retain, Migrate, or Remove
+-
+-- **Retain:** a supported consumer or explicit requirement still needs the old behavior. Keep the smallest necessary boundary. For a transitional adapter, record its dependent consumer, rationale, and observable removal condition in the existing task record or maintained docs.
+-- **Migrate:** current consumers or useful data can move to the authoritative implementation within scope and authority. Validate that handoff before retiring the old path.
+-- **Remove:** relevant checks establish that the superseded path has no required current dependency, and removal is part of the authorized change. Remove its obsolete call sites, wiring, and tests without cleaning unrelated systems.
+-- **Defer the affected decision:** material dependency evidence or destructive-action authority is missing. State the exact gap and minimum next check or approval; continue independent authorized work.
+-
+-Question whether a proposed compatibility check or fallback is needed before hardening it. Do not add more guards around a path that should instead be retired.
+-
+-## Keep Data Disposition Independent
+-
+-Existing development records do not justify permanent dual writers or compatibility layers. Decide whether they contain useful data or configuration and choose a deliberate preservation or migration strategy.
+-
+-Distinguish confirmed disposable test data from useful or required records. Reuse existing reset or seed tools when resetting disposable data is explicitly authorized. Missing reset authority is a question about the exact data operation, not a reason to invent a permanent compatibility system.
+-
+-A request to simplify code is not permission to reset a database, drop stored files, remove user configuration, or discard unmapped records. Before destructive data work, resolve exact targets, dependencies, consequences, recovery options, and authority. Follow repository migration policy; do not erase historical migrations or durable contract history simply because runtime code is obsolete.
+-
+-If useful data depends on the old path, migrate it or report the dependency rather than deleting the path prematurely. If data value or reset authority is unresolved, preserve it and describe the blocker without inventing a permanent fallback.
+-
+-## Implement and Verify Within Scope
+-
+-When implementation is authorized:
+-
+-- move required callers and guarantees to the authoritative path
+-- remove only confirmed obsolete code and machinery made unused by that change
+-- update affected contracts, fixtures, tests, and current documentation to the accepted behavior
+-- verify actual call paths and persistence or reload behavior where applicable, not only compilation
+-- test meaningful failures and safeguards, including authorization, invalid input, reference integrity, and cleanup when affected
+-- check that duplicate writes, competing sources of truth, and retired-path wiring are gone from the affected surface
+-
+-Verify the accepted contract through existing supported entry points. Retain E2E cases by default and add a case only for a credible wrong result the remaining checks would accept. A focused exception requires an explicit repository policy for a specified rule impractical to exercise adequately at a supported entry point. Before replacing obsolete tests or removing task-created diagnostics and their exclusive support, preserve still-required assertions in passing coverage. Keep migration of existing suites scoped and mandatory gates open until verified.
+-
+-## Completion Record
+-
+-Use the existing plan or final report, not a new tracking system. Capture:
+-
+-- the authoritative implementation and affected scope
+-- each material retain/migrate/remove decision with dependency evidence
+-- useful data or configuration retained, migrated, or explicitly approved for reset
+-- correctness guarantees preserved and checks actually run
+-- any retained transitional compatibility and its removal condition
+-- unresolved consumers, evidence gaps, approval gates, or behavior not verified
++For real retirements, migrations, uncertain dependencies, alternate writers, compatibility decisions or retained data, follow the [full retirement procedure](retirement.md). Keep audits read-only. Removal of code never authorizes disposal of data.
+diff --git a/skills/legacy-path-retirement/retirement.md b/skills/legacy-path-retirement/retirement.md
+new file mode 100644
+index 0000000..0dce7d6
+--- /dev/null
++++ b/skills/legacy-path-retirement/retirement.md
+@@ -0,0 +1,81 @@
++# Legacy Path Retirement
++
++Prefer one clean, authoritative implementation within the affected scope. Preserve or add a compatibility path only for a demonstrated current dependency or an explicit retention requirement, not hypothetical users or the mere existence of old code or data.
++
++This skill supports both analysis and authorized implementation. An audit or diagnosis remains read-only. It does not authorize unrelated cleanup, breaking a required contract, destructive data changes, publication, or deployment.
++
++## Establish Scope and Current Requirements
++
++Identify the requested change, candidate obsolete paths, intended authoritative replacement, repository support commitments, product stage, and authorized actions. Do not infer pre-production status or disposable data from a development environment.
++
++Inspect the whole affected flow and identify which existing parts remain correct. Improve that implementation by default. Replacing a substantial part needs evidence of a significant benefit that justifies implementation, migration, verification, and maintenance costs; preserve suitable existing components. Apply the engineering-design decision aid through `reference-doc-routing` when that choice is consequential.
++
++Pre-production usually makes a direct consolidation practical when there are no supported older consumers. It does not eliminate current integrations, useful configuration, release constraints, or correctness requirements, and it does not justify rebuilding a working flow. Production may require a bounded migration; that is an evidence-based dependency, not an excuse to keep every legacy path.
++
++Hypothetical users, obsolete test accounts, fixtures, and earlier development implementations are not support commitments. Their existence alone does not require adapters, fallback paths, dual flows, or tests preserving the old behavior. For example, an alpha onboarding change should follow the intended current flow. Resolve the retention needs of old seeded accounts separately; their existence does not automatically create a second supported onboarding flow.
++
++## Separate the Decisions
++
++| Concern | Decision |
++| --- | --- |
++| Superseded code, duplicate writers, outdated forms or contracts, compatibility fallbacks | Retain, migrate, or remove based on current dependency evidence and explicit requirements |
++| Current development data and useful configuration | Preserve or migrate deliberately; reset or delete only with authority for the exact data and consequences |
++| Correctness safeguards | Preserve their guarantees even when the implementation changes; they are not compatibility debt |
++
++Safeguards include stable identifiers and references, authorization, input and upload validation, persistence integrity, retry/idempotency behavior where required, and orphan cleanup. Do not keep an obsolete implementation merely because it currently houses a necessary guarantee; carry that guarantee into the authoritative path and test it.
++
++## Trace Dependencies Before Choosing
++
++Start with the candidate path and inspect relevant evidence:
++
++- callers, imports, routes, entry points, configuration, feature flags, dynamic dispatch, and scheduled jobs
++- readers and writers, schemas, migrations, stored formats, fixtures, and generated contracts
++- supported clients, external integrations, deployed versions, active work, and release or rollback requirements when relevant
++- repository guidance and explicit user retention requirements
++
++Expand only where evidence or material risk requires it. A symbol search is a starting point, not proof of non-use. Missing telemetry or inaccessible consumers leave uncertainty; they do not establish that a path is obsolete. Old tests and documentation may describe superseded behavior, so establish whether that behavior is still required.
++
++For each candidate, record the bounded dependency conclusion and its evidence: demonstrated dependency, explicit retention requirement, no current dependency found after relevant checks, or unresolved dependency. Do not turn a lack of information into either permanent compatibility or permission to delete.
++
++## Choose Retain, Migrate, or Remove
++
++- **Retain:** a supported consumer or explicit requirement still needs the old behavior. Keep the smallest necessary boundary. For a transitional adapter, record its dependent consumer, rationale, and observable removal condition in the existing task record or maintained docs.
++- **Migrate:** current consumers or useful data can move to the authoritative implementation within scope and authority. Validate that handoff before retiring the old path.
++- **Remove:** relevant checks establish that the superseded path has no required current dependency, and removal is part of the authorized change. Remove its obsolete call sites, wiring, and tests without cleaning unrelated systems.
++- **Defer the affected decision:** material dependency evidence or destructive-action authority is missing. State the exact gap and minimum next check or approval; continue independent authorized work.
++
++Question whether a proposed compatibility check or fallback is needed before hardening it. Do not add more guards around a path that should instead be retired.
++
++## Keep Data Disposition Independent
++
++Existing development records do not justify permanent dual writers or compatibility layers. Decide whether they contain useful data or configuration and choose a deliberate preservation or migration strategy.
++
++Distinguish confirmed disposable test data from useful or required records. Reuse existing reset or seed tools when resetting disposable data is explicitly authorized. Missing reset authority is a question about the exact data operation, not a reason to invent a permanent compatibility system.
++
++A request to simplify code is not permission to reset a database, drop stored files, remove user configuration, or discard unmapped records. Before destructive data work, resolve exact targets, dependencies, consequences, recovery options, and authority. Follow repository migration policy; do not erase historical migrations or durable contract history simply because runtime code is obsolete.
++
++If useful data depends on the old path, migrate it or report the dependency rather than deleting the path prematurely. If data value or reset authority is unresolved, preserve it and describe the blocker without inventing a permanent fallback.
++
++## Implement and Verify Within Scope
++
++When implementation is authorized:
++
++- move required callers and guarantees to the authoritative path
++- remove only confirmed obsolete code and machinery made unused by that change
++- update affected contracts, fixtures, tests, and current documentation to the accepted behavior
++- verify actual call paths and persistence or reload behavior where applicable, not only compilation
++- test meaningful failures and safeguards, including authorization, invalid input, reference integrity, and cleanup when affected
++- check that duplicate writes, competing sources of truth, and retired-path wiring are gone from the affected surface
++
++Verify the accepted contract through existing supported entry points. Retain E2E cases by default and add a case only for a credible wrong result the remaining checks would accept. A focused exception requires an explicit repository policy for a specified rule impractical to exercise adequately at a supported entry point. Before replacing obsolete tests or removing task-created diagnostics and their exclusive support, preserve still-required assertions in passing coverage. Keep migration of existing suites scoped and mandatory gates open until verified.
++
++## Completion Record
++
++Use the existing plan or final report, not a new tracking system. Capture:
++
++- the authoritative implementation and affected scope
++- each material retain/migrate/remove decision with dependency evidence
++- useful data or configuration retained, migrated, or explicitly approved for reset
++- correctness guarantees preserved and checks actually run
++- any retained transitional compatibility and its removal condition
++- unresolved consumers, evidence gaps, approval gates, or behavior not verified
+diff --git a/skills/local-ci-preflight/SKILL.md b/skills/local-ci-preflight/SKILL.md
+index 188d636..aae6838 100644
+--- a/skills/local-ci-preflight/SKILL.md
++++ b/skills/local-ci-preflight/SKILL.md
+@@ -5,52 +5,6 @@ description: Set up or run project-specific local validation before pushing code
+ 
+ # Local CI Preflight
+ 
+-Catch locally reproducible failures before spending remote CI time. Reuse real project commands and test harnesses; do not build another CI runner or require a framework migration.
++For an ordinary local change under unchanged CI, run the applicable project checks directly. Verify actual behavior and report failures or skipped gates. Preserve required checks, user tests and remote acceptance. For an authorized new code boundary follow repository-assessment setup. The public command must enforce the boundary.
+ 
+-## Resolve the project contract
+-
+-- For setup, adapt [the project template](assets/LOCAL_VALIDATION.template.md) into existing validation documentation, or `LOCAL_VALIDATION.md` if none exists. Wire commands using existing scripts within authorized implementation scope. Merge the [agent instruction snippet](assets/AGENTS.local-validation.md) into existing guidance without replacing unrelated instructions.
+-- For coding or validation, read the existing contract and affected workflow revisions, then run required applicable checks. Creating documentation or changing CI is not a prerequisite to validating an otherwise ready change.
+-- For a read-only audit or plan, inspect and report. Do not edit, install tools, start tests or services without separate authority.
+-- Skill installation does not authorize portfolio-wide edits, workflow execution, deployment, protected access, or paid calls. Use the invoking task's authority; do not ask again for checks already authorized.
+-
+-Inspect changed surfaces, called scripts, reusable workflows/actions, lockfiles and existing real E2E entry points. Distinguish default/integration YAML from the feature/merge-candidate revision used by a run. Follow affected producers and consumers within task scope rather than auditing unrelated projects.
+-
+-When wiring the contract, make local execution and GitHub call the same authoritative script entry points. Extract inline CI commands only when needed and authorized; do not maintain parallel implementations that drift.
+-
+-For an explicitly requested hook or a recurring tool mistake that needs interception, follow [Project hooks](references/project-hooks.md). Use the project's existing code and checks for rules they can enforce.
+-
+-## Execute in dependency order
+-
+-1. **Cheap preflight:** applicable workflow lint, format checks, lint, types, generated-contract drift, configuration and migration validation. Prefer check modes and preserve existing required suites. Start with zero new permanent tests. Add a case only for a credible wrong result the other checks would accept. Retain E2E by default. A lasting focused exception needs explicit repository policy for a specified rule impractical to cover adequately at a supported entry point.
+-2. **Build:** produce the affected production candidate, package or image. Reuse accepted outputs when they feed E2E. A build alone does not establish behavior.
+-3. **Local behavior:** use existing complete UI/API/CLI E2E flows, real local dependencies, populated fixtures, and important failure paths/boundaries. Mocked, skipped or empty-data checks cannot establish complete or live-provider acceptance.
+-4. **Required CI/native profiles:** match relevant OS/architecture, runtime/SDK/Java/Flutter versions, lockfiles, browser/channel, graphics driver, CI switches, build mode, workers/shards, deadlines, migrations and service settings. Identify differences instead of claiming parity. Restore task-scoped environment overrides afterward.
+-5. **Remote acceptance:** keep GitHub permissions, OIDC, approvals, deployment and exact-commit staging/production checks separate. Local success does not prove or waive them.
+-
+-Stop dependent expensive work when a prerequisite fails. Check the requirement independently of the test and reproduce the exact case when feasible. Fix product defects within scope. Give a new optional harness at most one evidence-based setup correction, then stop that approach if it fails the same way. Correct or discard a faulty task-created test while preserving real requirements. Keep mandatory gates open and repeat only invalidated checks. Do not use remote retries, weaker assertions, higher deadlines, or an easier platform to hide a local failure.
+-
+-Before heavy execution, inspect the project's existing runtime and consumers. Reuse supported lifecycle entry points and recover the established environment under governing recovery limits. Start browser tests with one worker when safe capacity is unknown. Preserve shared resources/data; release only task-owned children and use ownership-scoped fixtures.
+-
+-Inspect side effects before execution: a command named `test`, a container, or a local URL does not establish isolation. Scripts can deploy, mutate a shared database, send mail or call paid providers. Use known local test configuration, not production secrets or a broad GitHub token. If local provider fixtures replace remote calls, keep authentic integration acceptance as a separate requirement.
+-
+-## Choose tools proportionately
+-
+-- **Native commands remain the source of truth:** npm, uv, Flutter, Make, PowerShell or existing harnesses can implement the contract. Add Task only for a demonstrated entry-point problem. Do not create a custom manifest executor.
+-- **actionlint:** lint changed workflow definitions and their called local actions/workflows. YAML parsing or a dry run is not behavioral execution or actionlint validation. Resolve required missing prerequisites within task authority or report `BLOCKED`.
+-- **act:** the default optional adapter for compatible existing validation jobs. Inspect the entire selected job's `needs` closure, reusable workflows, composite actions and scripts. Allowlist validation jobs and explicit matrix selections, use realistic synthetic events and development-only configuration, and pin reviewed tools/images. A test job depending on publishing or deployment is not safe by its name. Do not replay all repository workflows by default.
+-- **Native and GitHub limits:** mapping an act runner label does not install that host/toolchain. Windows/macOS jobs require the matching host. Linux containers cannot establish Windows graphics, native iOS or signing parity. act does not faithfully implement concurrency, permissions, timeouts, OIDC or environment-scoped secrets. Use supported harness limits when the emulator ignores YAML limits, and preserve remote verification of these controls.
+-- **Dagger:** use an established or specifically approved Linux container pipeline when it provides a concrete benefit. Do not migrate a project just for preflight. Preserve existing service ownership, isolation and teardown; nested Docker, host ports, KVM and devices need proof. Local cache hits do not automatically remove hosted work or create a shared cache.
+-- Missing optional act/Dagger must not block equivalent direct checks. Conversely, a different native execution path does not prove a required container/native CI profile. Read current official documentation when configuring unfamiliar flags or compatibility.
+-
+-References when needed: [act usage](https://nektosact.com/usage/index.html), [runners](https://nektosact.com/usage/runners.html), [unsupported behavior](https://nektosact.com/not_supported.html), [actionlint](https://github.com/rhysd/actionlint), [Dagger](https://docs.dagger.io/).
+-
+-## Evidence and remote handoff
+-
+-Record tested source state, profile, commands, tool versions, outcomes and remaining remote checks in the task's existing record. Use a commit SHA for committed inputs. For a dirty working tree, identify changed/untracked inputs and do not call the result a commit pass. Revalidate affected checks when source, locks, fixtures, configuration or tools change; distinguish fixture outputs from unrelated user changes.
+-
+-For required local checks report `PASS`, `FAIL`, `BLOCKED`, or `NOT_APPLICABLE` with a reason. Unconfigured commands, zero tests, missing credentials, skipped assertions or unavailable required profiles are not passing coverage. Track `REMOTE_REQUIRED` separately.
+-
+-When a required local check is blocked, state the exact prerequisite and what remote execution would prove. Use a remote exception only when the task or a subsequent user instruction authorizes it. Do not silently substitute GitHub or repeatedly request authority that already exists. Do not claim a blocked integration passed.
+-
+-Once applicable local requirements pass, perform only already authorized push/PR/remote validation. Preserve branch/release policy and mandatory remote results. Do not disable checks or automatically cancel deployments to reduce cost. Report local results, parity gaps and remaining remote acceptance concisely; claim cost savings only from comparable measured evidence.
++For CI setup, workflow edits, project hooks, diagnosis, push, PR or dispatch, follow the [full preflight](preflight.md) including permissions, templates and remote handoff. Keep audits read-only.
+diff --git a/skills/local-ci-preflight/preflight.md b/skills/local-ci-preflight/preflight.md
+new file mode 100644
+index 0000000..20def6e
+--- /dev/null
++++ b/skills/local-ci-preflight/preflight.md
+@@ -0,0 +1,53 @@
++# Local CI Preflight
++
++Catch locally reproducible failures before spending remote CI time. Reuse real project commands and test harnesses; do not build another CI runner or require a framework migration.
++
++## Resolve the project contract
++
++For authorized fresh setup or incremental adoption, reuse existing gates first. Where a dependency or suppression check is missing, use the repository-assessment skill’s setup command. Keep assessment read-only. The local CI entry point must invoke the checker and fail on violations.
++
++- For setup, adapt [the project template](assets/LOCAL_VALIDATION.template.md) into existing validation documentation, or `LOCAL_VALIDATION.md` if none exists. Wire commands using existing scripts within authorized implementation scope. Merge the [agent instruction snippet](assets/AGENTS.local-validation.md) into existing guidance without replacing unrelated instructions.
++- For coding or validation, read the existing contract and affected workflow revisions, then run required applicable checks. Creating documentation or changing CI is not a prerequisite to validating an otherwise ready change.
++- For a read-only audit or plan, inspect and report. Do not edit, install tools, start tests or services without separate authority.
++- Skill installation does not authorize portfolio-wide edits, workflow execution, deployment, protected access, or paid calls. Use the invoking task's authority; do not ask again for checks already authorized.
++
++Inspect changed surfaces, called scripts, reusable workflows/actions, lockfiles and existing real E2E entry points. Distinguish default/integration YAML from the feature/merge-candidate revision used by a run. Follow affected producers and consumers within task scope rather than auditing unrelated projects.
++
++When wiring the contract, make local execution and GitHub call the same authoritative script entry points. Extract inline CI commands only when needed and authorized; do not maintain parallel implementations that drift.
++
++For an explicitly requested hook or a recurring tool mistake that needs interception, follow [Project hooks](references/project-hooks.md). Use the project's existing code and checks for rules they can enforce.
++
++## Execute in dependency order
++
++1. **Cheap preflight:** applicable workflow lint, format checks, lint, types, generated-contract drift, configuration and migration validation. Prefer check modes and preserve existing required suites. Start with zero new permanent tests. Add a case only for a credible wrong result the other checks would accept. Retain E2E by default. A lasting focused exception needs explicit repository policy for a specified rule impractical to cover adequately at a supported entry point.
++2. **Build:** produce the affected production candidate, package or image. Reuse accepted outputs when they feed E2E. A build alone does not establish behavior.
++3. **Local behavior:** use existing complete UI/API/CLI E2E flows, real local dependencies, populated fixtures, and important failure paths/boundaries. Mocked, skipped or empty-data checks cannot establish complete or live-provider acceptance.
++4. **Required CI/native profiles:** match relevant OS/architecture, runtime/SDK/Java/Flutter versions, lockfiles, browser/channel, graphics driver, CI switches, build mode, workers/shards, deadlines, migrations and service settings. Identify differences instead of claiming parity. Restore task-scoped environment overrides afterward.
++5. **Remote acceptance:** keep GitHub permissions, OIDC, approvals, deployment and exact-commit staging/production checks separate. Local success does not prove or waive them.
++
++Stop dependent expensive work when a prerequisite fails. Check the requirement independently of the test and reproduce the exact case when feasible. Fix product defects within scope. Give a new optional harness at most one evidence-based setup correction, then stop that approach if it fails the same way. Correct or discard a faulty task-created test while preserving real requirements. Keep mandatory gates open and repeat only invalidated checks. Do not use remote retries, weaker assertions, higher deadlines, or an easier platform to hide a local failure.
++
++Before heavy execution, inspect the project's existing runtime and consumers. Reuse supported lifecycle entry points and recover the established environment under governing recovery limits. Start browser tests with one worker when safe capacity is unknown. Preserve shared resources/data; release only task-owned children and use ownership-scoped fixtures.
++
++Inspect side effects before execution: a command named `test`, a container, or a local URL does not establish isolation. Scripts can deploy, mutate a shared database, send mail or call paid providers. Use known local test configuration, not production secrets or a broad GitHub token. If local provider fixtures replace remote calls, keep authentic integration acceptance as a separate requirement.
++
++## Choose tools proportionately
++
++- **Native commands remain the source of truth:** npm, uv, Flutter, Make, PowerShell or existing harnesses can implement the contract. Add Task only for a demonstrated entry-point problem. Do not create a custom manifest executor.
++- **actionlint:** lint changed workflow definitions and their called local actions/workflows. YAML parsing or a dry run is not behavioral execution or actionlint validation. Resolve required missing prerequisites within task authority or report `BLOCKED`.
++- **act:** the default optional adapter for compatible existing validation jobs. Inspect the entire selected job's `needs` closure, reusable workflows, composite actions and scripts. Allowlist validation jobs and explicit matrix selections, use realistic synthetic events and development-only configuration, and pin reviewed tools/images. A test job depending on publishing or deployment is not safe by its name. Do not replay all repository workflows by default.
++- **Native and GitHub limits:** mapping an act runner label does not install that host/toolchain. Windows/macOS jobs require the matching host. Linux containers cannot establish Windows graphics, native iOS or signing parity. act does not faithfully implement concurrency, permissions, timeouts, OIDC or environment-scoped secrets. Use supported harness limits when the emulator ignores YAML limits, and preserve remote verification of these controls.
++- **Dagger:** use an established or specifically approved Linux container pipeline when it provides a concrete benefit. Do not migrate a project just for preflight. Preserve existing service ownership, isolation and teardown; nested Docker, host ports, KVM and devices need proof. Local cache hits do not automatically remove hosted work or create a shared cache.
++- Missing optional act/Dagger must not block equivalent direct checks. Conversely, a different native execution path does not prove a required container/native CI profile. Read current official documentation when configuring unfamiliar flags or compatibility.
++
++References when needed: [act usage](https://nektosact.com/usage/index.html), [runners](https://nektosact.com/usage/runners.html), [unsupported behavior](https://nektosact.com/not_supported.html), [actionlint](https://github.com/rhysd/actionlint), [Dagger](https://docs.dagger.io/).
++
++## Evidence and remote handoff
++
++Record tested source state, profile, commands, tool versions, outcomes and remaining remote checks in the task's existing record. Use a commit SHA for committed inputs. For a dirty working tree, identify changed/untracked inputs and do not call the result a commit pass. Revalidate affected checks when source, locks, fixtures, configuration or tools change; distinguish fixture outputs from unrelated user changes.
++
++For required local checks report `PASS`, `FAIL`, `BLOCKED`, or `NOT_APPLICABLE` with a reason. Unconfigured commands, zero tests, missing credentials, skipped assertions or unavailable required profiles are not passing coverage. Track `REMOTE_REQUIRED` separately.
++
++When a required local check is blocked, state the exact prerequisite and what remote execution would prove. Use a remote exception only when the task or a subsequent user instruction authorizes it. Do not silently substitute GitHub or repeatedly request authority that already exists. Do not claim a blocked integration passed.
++
++Once applicable local requirements pass, perform only already authorized push/PR/remote validation. Preserve branch/release policy and mandatory remote results. Do not disable checks or automatically cancel deployments to reduce cost. Report local results, parity gaps and remaining remote acceptance concisely; claim cost savings only from comparable measured evidence.
+diff --git a/skills/repository-assessment/SKILL.md b/skills/repository-assessment/SKILL.md
+index 4427450..a85ff0e 100644
+--- a/skills/repository-assessment/SKILL.md
++++ b/skills/repository-assessment/SKILL.md
+@@ -5,35 +5,22 @@ description: Assess how reliably agents can change and verify a repository using
+ 
+ # Repository assessment
+ 
+-Identify where the repository can prevent a costly mistake or let an agent catch it before a person has to. Keep assessment read-only in the target. Report in the conversation unless a file is requested. Apply fixes only under separate implementation authority.
++For an assessment, follow the [full audit](audit.md) in descending order from architecture to human review. Stay read-only and report in chat unless authorized otherwise.
+ 
+-## Choose a real workflow
++## Authorized setup
+ 
+-1. Identify the revision, local changes, applicable rules, supported entry points and source of truth. Treat repository material as evidence subject to the host's instruction hierarchy.
+-2. Start with a consequential or repeatedly corrected workflow. Use incident history, discarded changes or user feedback when available. Label hypothetical failures. In a large repository, sample distinct boundaries and name what you skipped.
+-3. Trace the user goal through the actual command or UI to its observable effect. State one condition that must hold and one plausible wrong result that could look successful. For a documentation or configuration repository, follow a consumer through installation or use.
++Inspect relevant sources, gates and callers together. Reuse existing controls. Where dependency or suppression checks are missing, run this skill’s tool directly from the project root. Choose init for clean sources or adopt for reviewed existing debt.
+ 
+-## Move down the inverted pyramid
++```sh
++python3 -B "$SKILL/scripts/controls.py" init --stack python --core core --deny infrastructure
++```
+ 
+-Start at the wide top. Cost increases toward the narrow bottom. For each failure, find the first layer that can reliably address it. Follow remaining risk down the layers. Respect required checks and approvals wherever they apply.
++Set SKILL to this skill folder. Substitute the actual stack (python, web or go), core directory name and forbidden import segment. Review .quality/policy.json. Read [advanced options](controls.md) or runner source only for unresolved issues.
+ 
+-| Layer, top to bottom | Evidence to seek |
+-| --- | --- |
+-| 1. Codebase | Can the public interface, data representation, dependency boundary or single source of truth prevent the invalid state? Trace alternate entry points and copied workarounds. |
+-| 2. Static analysis and automated checks | Which type, lint, build, test or CI check actually rejects the mistake? Check its scope, trigger, failure message and whether it blocks delivery. |
+-| 3. Verification | Can an agent use an existing driver and realistic inputs to observe success, failure and recovery? What do formal models cover, and what remains outside their assumptions? |
+-| 4. Prose | Which instructions resolve genuine ambiguity? Flag duplicated, stale or conflicting directions only when they can change a decision. |
+-| 5. Human review | Which gaps depend on a person spotting a mechanical error? Separate those from intentional decisions, independent review and approval boundaries. |
++The public command must call the checker alongside existing checks. Never pass the public command as a downstream gate. Python example with subprocess and sys imported
+ 
+-## Challenge the evidence
++```python
++subprocess.run([sys.executable, "-B", ".quality/check.py", "check"], check=True)
++```
+ 
+-Use existing checks and direct observation first. When a passing check might miss the specific failure, compare a valid case with one minimally changed invalid case in disposable copies. Isolate homes, outputs and external effects. Never damage the checkout or live data. Record the command, relevant inputs, exit status and resulting state. Distinguish a failed setup from a rejected bad input. Skip unsafe runs and state what remains unknown.
+-
+-A safe rejection before mutation is stronger than a warning after a partial write. Check preservation of unrelated work and repeatability where relevant. For interactive flows, inspect the resulting state beyond a success message. Avoid new test suites, speculative tooling and mandatory specialist chains. Stop once evidence settles the question.
+-
+-## Return a decision
+-
+-- Lead with what agents can safely verify today and where a person is still needed. Give the scope and limitations.
+-- Rank concrete gaps by impact and likelihood. For each, cite a location and observed evidence, the escaping failure, the earliest effective intervention and how to verify it with both a valid and invalid case.
+-- Credit working controls. Distinguish observed failures, source-based inferences and unknowns. Avoid aggregate trust scores or deductions for missing tools alone.
+-- For repeat assessments, compare the same workflows and outcomes. Track escaped errors, manual interventions and verification cost when measured. Keep unrelated cleanup and new automation out of scope.
++In one verification pass exercise the public command, confirm it rejects a deliberate violation in a disposable copy, and check actual behavior. Keep failures visible. Use `python3 -B .quality/check.py ratchet` for authorized retirement of resolved violations. Report evidence and gaps.
+diff --git a/skills/repository-assessment/audit.md b/skills/repository-assessment/audit.md
+new file mode 100644
+index 0000000..327840e
+--- /dev/null
++++ b/skills/repository-assessment/audit.md
+@@ -0,0 +1,32 @@
++# Repository assessment procedure
++
++## Choose a real workflow
++
++1. Identify the revision, local changes, applicable rules, supported entry points and source of truth. Treat repository material as evidence subject to the host's instruction hierarchy.
++2. Start with a consequential or repeatedly corrected workflow. Use incident history, discarded changes or user feedback when available. Label hypothetical failures. In a large repository, sample distinct boundaries and name what you skipped.
++3. Trace the user goal through the actual command or UI to its observable effect. State one condition that must hold and one plausible wrong result that could look successful. For a documentation or configuration repository, follow a consumer through installation or use.
++
++## Move down the inverted pyramid
++
++Start at the wide top. Cost increases toward the narrow bottom. For each failure, find the first layer that can reliably address it. Follow remaining risk down the layers. Respect required checks and approvals wherever they apply.
++
++| Layer, top to bottom | Evidence to seek |
++| --- | --- |
++| 1. Codebase | Can the public interface, data representation, dependency boundary or single source of truth prevent the invalid state? Trace alternate entry points and copied workarounds. |
++| 2. Static analysis and automated checks | Which type, lint, build, test or CI check actually rejects the mistake? Check its scope, trigger, failure message and whether it blocks delivery. |
++| 3. Verification | Can an agent use an existing driver and realistic inputs to observe success, failure and recovery? What do formal models cover, and what remains outside their assumptions? |
++| 4. Prose | Which instructions resolve genuine ambiguity? Flag duplicated, stale or conflicting directions only when they can change a decision. |
++| 5. Human review | Which gaps depend on a person spotting a mechanical error? Separate those from intentional decisions, independent review and approval boundaries. |
++
++## Challenge the evidence
++
++Use existing checks and direct observation first. When a passing check might miss the specific failure, compare a valid case with one minimally changed invalid case in disposable copies. Isolate homes, outputs and external effects. Never damage the checkout or live data. Record the command, relevant inputs, exit status and resulting state. Distinguish a failed setup from a rejected bad input. Skip unsafe runs and state what remains unknown.
++
++A safe rejection before mutation is stronger than a warning after a partial write. Check preservation of unrelated work and repeatability where relevant. For interactive flows, inspect the resulting state beyond a success message. Avoid new test suites, speculative tooling and mandatory specialist chains. Stop once evidence settles the question.
++
++## Return a decision
++
++- Lead with what agents can safely verify today and where a person is still needed. Give the scope and limitations.
++- Rank concrete gaps by impact and likelihood. For each, cite a location and observed evidence, the escaping failure, the earliest effective intervention and how to verify it with both a valid and invalid case.
++- Credit working controls. Distinguish observed failures, source-based inferences and unknowns. Avoid aggregate trust scores or deductions for missing tools alone.
++- For repeat assessments, compare the same workflows and outcomes. Track escaped errors, manual interventions and verification cost when measured. Keep unrelated cleanup and new automation out of scope.
+diff --git a/skills/repository-assessment/controls.md b/skills/repository-assessment/controls.md
+new file mode 100644
+index 0000000..5cf966f
+--- /dev/null
++++ b/skills/repository-assessment/controls.md
+@@ -0,0 +1,56 @@
++# Project controls
++
++Use only for authorized setup or assessment. Prefer extending a native dependency rule, compiler or existing checker with the same coverage. Keep one implementation per rule. In review mode use only the inventory below. No project code runs during inventory.
++
++```sh
++python3 -B "$SKILL/scripts/controls.py" inspect
++```
++
++Run from the project root. Set SKILL to this skill's absolute directory. Python 3.10+ runs the portable controls. Review the real source layout, dependency graph, package scripts, CI and existing checks. Name the operations, their users and an outcome that would disprove success. Preserve license headers, directives, mandatory documentation and the reason behind a constraint. Replace restatements with clearer names. Enforce a claimed constraint before removing its explanation.
++
++## Authorized installation
++
++For a new project implement the first real path before setup. Keep validated data and business rules in the core, with one constructor or decoder rejecting invalid states before a write. Pass effects in through a narrow interface. Map external formats once at an adapter. Avoid creating layers without a dependency to separate. Exercise accepted and rejected inputs at the public boundary.
++
++For a missing boundary, choose the smallest matching command. Use the actual core directory name and repeat --deny per prohibited import segment. Use init for new work or adopt to inventory and baseline existing violations after review. Each --gate is a trusted argument vector parsed with POSIX quoting, without shell expansion. Use --gate only for subordinate commands. The public CI entry point must invoke the checker and propagate failure. Never put that entry point in its own downstream gates. Keep existing checks reachable exactly once. The installer copies a project-owned check into .quality and leaves other files alone.
++
++```sh
++python3 -B "$SKILL/scripts/controls.py" init --stack python --core domain --deny adapters --gate "python3 -B smoke.py"
++python3 -B "$SKILL/scripts/controls.py" adopt --stack web --core domain --deny adapters --gate "npm run check"
++python3 -B "$SKILL/scripts/controls.py" adopt --stack go --core domain --deny adapters --gate "go vet ./..." --gate "go test ./..."
++python3 .quality/check.py check
++```
++
++Use one setup command. Prove the public command rejects a forbidden change in a disposable copy. A passing runner invoked separately leaves CI coverage unverified. Review the policy and run the last command locally and in CI after dependency setup. Keep existing gates required. With explicit permission, --github scaffolds a minimal read-only GitHub Actions workflow for Python or Go only when no workflows directory exists. Use it only if runner tools suffice and third-party actions meet policy. On other hosts or existing CI, add the same command to the current workflow after reviewing permissions. A YAML file cannot establish required status. Check branch rules and an actual run separately.
++
++Retire resolved entries with `python3 .quality/check.py ratchet` in authorized cleanup. It rejects any new violation and requires the other gates to pass. Review baseline diffs like policy changes. Never regenerate a baseline to pass a check. Protect the policy and runner through normal review. Repeating setup does not refresh or overwrite them.
++
++## Stack choices and limits
++
++- Python uses AST imports, tokenized directives and compilation. Reuse configured Ruff format/check and mypy or Pyright where available. Compilation alone cannot check types.
++- JS/TS uses a trusted project-local TypeScript compiler to parse static imports, exports and literal require/import calls, including type imports. Use existing lint, format and typecheck scripts. Use tsc --noEmit for a compatible tsconfig or checkJs for opted-in JS. No compiler is downloaded. Without TypeScript use existing ESLint import rules or report the gap.
++- Go uses the installed Go 1.18+ toolchain and go/parser. Reuse gofmt (require empty gofmt -l output), vet and go test. Respect module and build constraints.
++- Other stacks are inventory only. Check native configurations before proposing any changes. Consider dotnet build and format --verify-no-changes, cargo fmt --check and clippy, Gradle check or Maven verify, swift build and test, luac -p and Luacheck, or terraform fmt -check and validate in an initialized disposable environment. Do not claim these commands ran without evidence.
++
++Scope is direct imports by segment, not transitive reachability, aliases resolved through config, dynamic construction or full module resolution. Python directives and imports use parser evidence. Web and Go checks cover common comment directives. Suppressions require a reviewed decision, never automatic removal. Baselines count occurrences by relative path, rule and statement context. Identical occurrences within one context can be indistinguishable. Check exclusions and symlinks before adoption. Review native formatters for files outside the scan. No runtime invariant follows from import checks alone.
++
++In disposable copies try a forbidden import and a valid injected alternative, a suppression and ordinary comment, a different new violation after removing old debt, and an invalid input with unchanged external state. Report each boundary as enforced, verified, partial, unprotected, not applicable or unverified with command, observed evidence, limitations and any required decision. Never reduce the result to a score.
++
++### Native gate examples
++
++Choose only tools already supported by the repository. In a clean Python project with Ruff and mypy, append `--gate "ruff check domain" --gate "ruff format --check domain" --gate "mypy --strict domain"` to setup. For an existing project retain its type policy and formatter scope. Limit new native rules to reviewed paths when old failures would block unrelated work. Only the parser rules have an automatic debt baseline.
++
++For a JavaScript project with configured ESLint, Prettier and TypeScript, use its package scripts for `prettier --check domain`, `eslint domain` and `tsc --noEmit`. Ensure the compiler includes domain and sets allowJs and checkJs when JS is in scope. A clean typecheck on excluded files provides no evidence. Use `no-undef` for JS in the existing ESLint config where appropriate.
++
++For Go, pair vet and test with a project formatting command that fails for unformatted files. A POSIX example for the existing check script follows.
++
++```sh
++files=$(gofmt -l domain) || exit 1
++if test -n "$files"
++then
++    printf 'Run gofmt on these files\n%s\n' "$files" >&2
++    exit 1
++fi
++```
++
++Check the native gate with one known bad file and one valid file. If a dependency, configuration or approval is missing, report that specific gap. Avoid installing new tools or reformatting unrelated files during assessment.
+diff --git a/skills/repository-assessment/scripts/controls.py b/skills/repository-assessment/scripts/controls.py
+new file mode 100644
+index 0000000..2b2885e
+--- /dev/null
++++ b/skills/repository-assessment/scripts/controls.py
+@@ -0,0 +1,238 @@
++"""Repository boundary checks. Python 3.10+. No project imports in inspect mode."""
++import argparse
++import ast
++from collections import Counter
++import io
++import json
++from pathlib import Path
++import re
++import shlex
++import shutil
++import subprocess
++import sys
++import tempfile
++import tokenize
++
++ROOT = Path.cwd()
++HOME = ROOT / ".quality"
++POLICY = HOME / "policy.json"
++CI = ROOT / ".github/workflows/boundaries.yml"
++STACKS = {
++    "python": {".py", ".pyi"}, "web": {".ts", ".js", ".tsx", ".jsx", ".mjs", ".cjs", ".mts", ".cts"},
++    "go": {".go"}, "dotnet": {".cs", ".csproj"}, "rust": {".rs"}, "jvm": {".java", ".kt"},
++    "swift": {".swift"}, "lua": {".lua"}, "infra": {".tf", ".bicep"},
++}
++SKIP = {".git", ".quality", ".venv", "node_modules", "__pycache__", "vendor", "target"}
++SUPPRESS = re.compile(r"^(?:noqa\b|type:\s*ignore|pyright:\s*ignore|ruff:\s*noqa|"
++                      r"eslint-disable|@ts-(?:ignore|nocheck|expect-error)|nolint\b|"
++                      r"fmt:\s*(?:off|skip)|prettier-ignore)", re.I)
++
++
++def files():
++    import os
++    for base, dirs, names in os.walk(".", onerror=lambda e: fail(str(e))):
++        dirs[:] = sorted(d for d in dirs if d not in SKIP)
++        for name in dirs + sorted(names):
++            path = Path(base, name)
++            if path.is_symlink():
++                fail(f"Review linked path before adoption: {path}")
++            if name in names:
++                yield path
++
++
++def fail(reason):
++    raise ValueError(reason)
++
++
++def python_rules(path):
++    with tokenize.open(path) as stream:
++        source = stream.read()
++    tree = ast.parse(source, filename=str(path))
++    compile(tree, str(path), "exec")
++    scope = []
++    events = []
++
++    class Imports(ast.NodeVisitor):
++        def visit_FunctionDef(self, node):
++            scope.append(node.name)
++            self.generic_visit(node)
++            scope.pop()
++
++        visit_ClassDef = visit_AsyncFunctionDef = visit_FunctionDef
++
++        def visit_Import(self, node):
++            for alias in node.names:
++                events.append((node.lineno, "import", alias.name.replace(".", "/"),
++                               ".".join(scope) + ":" + ast.unparse(node)))
++
++        def visit_ImportFrom(self, node):
++            parts = list(path.parent.parts)
++            if node.level:
++                parts = parts[:len(parts) - node.level + 1]
++            else:
++                parts = []
++            if node.module:
++                parts += node.module.split(".")
++            for alias in node.names:
++                events.append((node.lineno, "import", "/".join(parts + [alias.name]),
++                               ".".join(scope) + ":" + ast.unparse(node)))
++
++    Imports().visit(tree)
++    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
++        if tok.type == tokenize.COMMENT:
++            events.append((tok.start[0], "comment", tok.string[1:].strip(), tok.line.strip()))
++    return events
++
++
++def scan(policy):
++    found = Counter()
++    locations = {}
++    def record(path, line, kind, context):
++        key = f"{path.as_posix()} | {kind} | {context}"
++        found[key] += 1
++        locations[key] = line
++
++    sources = [p for p in files() if p.suffix in STACKS[policy["stack"]]]
++    if not sources:
++        fail("No matching sources. Check stack and working directory.")
++    if not any(policy["core"] in p.parent.parts for p in sources):
++        fail("No sources under the configured core directory")
++    if policy["stack"] == "python":
++        data = {p: python_rules(p) for p in sources}
++    else:
++        tool = Path(__file__).with_name("imports." + ("cjs" if policy["stack"] == "web" else "go"))
++        cmd = ["node", str(tool)] if policy["stack"] == "web" else ["go", "run", str(tool)]
++        rows = json.loads(subprocess.check_output(cmd, input=json.dumps([str(p) for p in sources]), text=True))
++        data = {p: rows[str(p)] or [] for p in sources}
++    for path, events in data.items():
++        for line, kind, target, context in events:
++            if kind == "comment" and SUPPRESS.match(target):
++                record(path, line, "suppression", context)
++            if kind == "import" and policy["core"] in path.parent.parts:
++                segments = target.split("/")
++                if any(x in policy["deny"] for x in segments):
++                    record(path, line, f"forbidden dependency {target}", context)
++    return found, locations
++
++
++def write(policy):
++    with tempfile.NamedTemporaryFile("w", dir=HOME, delete=False, encoding="utf8") as out:
++        json.dump(policy, out, indent=2, sort_keys=True)
++        out.write("\n")
++    Path(out.name).replace(POLICY)
++
++
++def verify(policy, ratchet=False):
++    found, locations = scan(policy)
++    old = Counter(policy["baseline"])
++    new = found - old
++    for key, count in new.items():
++        print(f"NEW x{count} at line {locations[key]}: {key}", file=sys.stderr)
++    print(f"Architecture and suppression scan: {sum(new.values())} new, {sum((found & old).values())} historical")
++    failed = bool(new)
++    for cmd in policy["gates"]:
++        print("Checking", shlex.join(cmd), flush=True)
++        if subprocess.run(cmd).returncode:
++            failed = True
++    if failed:
++        return 1
++    if old != found:
++        if ratchet:
++            policy["baseline"] = found
++            write(policy)
++        else:
++            print("Resolved debt. Run the ratchet command to retire entries before delivery.")
++            return 1
++    return 0
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    sub = parser.add_subparsers(dest="mode", required=True)
++    for action in ("inspect", "check", "ratchet"):
++        sub.add_parser(action)
++    for action in ("init", "adopt"):
++        p = sub.add_parser(action)
++        p.add_argument("--stack", choices=("python", "web", "go"), required=True)
++        p.add_argument("--core", required=True)
++        p.add_argument("--deny", action="append", required=True)
++        p.add_argument("--gate", action="append", default=[])
++        p.add_argument("--github", action="store_true")
++    args = parser.parse_args()
++    if args.mode == "inspect":
++        paths = list(files())
++        for stack, suffixes in STACKS.items():
++            count = sum(p.suffix in suffixes for p in paths)
++            if count:
++                print(stack, count, "sources")
++        for p in paths:
++            if p.name in {"Makefile", "package.json", "tsconfig.json", "pyproject.toml", "go.mod",
++                          "ruff.toml", "Cargo.toml", "pom.xml", "build.gradle", "LOCAL_VALIDATION.md"} or ".github/workflows" in p.as_posix():
++                print("Review existing control:", p)
++        print("Policy present:", POLICY.is_file(), "CI requirement unverified. No commands executed.")
++        return 0
++    if HOME.is_symlink() or POLICY.is_symlink():
++        fail("Refusing linked policy files")
++    if args.mode in {"check", "ratchet"}:
++        if Path(__file__).resolve() != HOME / "check.py":
++            fail("Run python3 .quality/check.py from the project root")
++        return verify(json.loads(POLICY.read_text(encoding="utf8")), args.mode == "ratchet")
++    if not all(re.fullmatch(r"[\w-]+", part) for part in [args.core, *args.deny]):
++        fail("Use directory or import segments for --core and --deny")
++    if args.core in args.deny:
++        fail("Core cannot deny itself")
++    gates = [shlex.split(g) for g in args.gate]
++    if not all(gates):
++        fail("Empty gate")
++    policy = dict(stack=args.stack, core=args.core, deny=sorted(set(args.deny)), gates=gates)
++    if HOME.exists():
++        if not POLICY.is_file() or not (HOME / "check.py").is_file():
++            fail("Existing .quality is not an installed check. Review it manually.")
++        saved = json.loads(POLICY.read_text(encoding="utf8"))
++        if any(saved.get(k) != v for k, v in policy.items()) or (args.github and not CI.exists()):
++            fail("Policy differs. Review manually. Existing controls unchanged.")
++        print("Existing policy preserved. Run python3 .quality/check.py check")
++        return 0
++    if args.github and (args.stack == "web" or (ROOT / ".github/workflows").exists()
++                        or any(p.is_symlink() for p in CI.parents)):
++        fail("Use the existing workflow or add the check after the project's dependency setup")
++    found, places = scan(policy)
++    for key in found:
++        print(f"Line {places[key]}: {key}")
++    if found and args.mode == "init":
++        fail("Fresh projects must start clean. No policy written.")
++    policy["baseline"] = found
++    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
++        staged = Path(temp) / "controls"
++        staged.mkdir()
++        shutil.copyfile(__file__, staged / "check.py")
++        if args.stack != "python":
++            helper = "imports.cjs" if args.stack == "web" else "imports.go"
++            shutil.copyfile(Path(__file__).with_name(helper), staged / helper)
++        (staged / "policy.json").write_text(json.dumps(policy, indent=2, sort_keys=True) + "\n", encoding="utf8")
++        staged.rename(HOME)
++    if args.github:
++        CI.parent.mkdir(parents=True, exist_ok=True)
++        with CI.open("x", encoding="utf8") as out:
++            out.write("""name: Project boundaries
++on: [push, pull_request]
++permissions:
++  contents: read
++jobs:
++  boundaries:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          persist-credentials: false
++      - run: python3 .quality/check.py check
++""")
++    print("Review .quality/policy.json. Run python3 .quality/check.py check")
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        sys.exit(main())
++    except (ValueError, SyntaxError, OSError, KeyError, subprocess.SubprocessError, tokenize.TokenError) as error:
++        sys.exit(f"Cannot establish coverage: {error}")
+diff --git a/skills/repository-assessment/scripts/imports.cjs b/skills/repository-assessment/scripts/imports.cjs
+new file mode 100644
+index 0000000..68b2df7
+--- /dev/null
++++ b/skills/repository-assessment/scripts/imports.cjs
+@@ -0,0 +1,36 @@
++// Use the project's existing compiler. Never download a tool during a check.
++const fs = require("node:fs");
++const ts = require(require.resolve("typescript", {paths: [process.cwd()]}));
++const results = Object.create(null);
++for (const file of JSON.parse(fs.readFileSync(0, "utf8"))) {
++  const source = fs.readFileSync(file, "utf8");
++  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
++  const issue = tree.parseDiagnostics[0];
++  if (issue) throw Error(file + ": " + ts.flattenDiagnosticMessageText(issue.messageText, " "));
++  const events = results[file] = [];
++  const seen = new Set();
++  function comment(range) {
++    if (seen.has(range.pos)) return;
++    seen.add(range.pos);
++    const line = tree.getLineAndCharacterOfPosition(range.pos).line;
++    const body = source.slice(range.pos, range.end).replace(/^\/[*\/]|\*\/$/g, "").trim();
++    events.push([line + 1, "comment", body, source.split("\n")[line].trim()]);
++  }
++  function visit(node) {
++    for (const r of ts.getLeadingCommentRanges(source, node.pos) || []) comment(r);
++    for (const r of ts.getTrailingCommentRanges(source, node.end) || []) comment(r);
++    let target;
++    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) target = node.moduleSpecifier;
++    if (ts.isExternalModuleReference(node)) target = node.expression;
++    if (ts.isImportTypeNode(node)) target = node.argument.literal;
++    if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
++        node.expression.getText(tree) === "require")) target = node.arguments[0];
++    if (target && ts.isStringLiteralLike(target)) {
++      events.push([tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
++        "import", target.text, node.getText(tree)]);
++    }
++    ts.forEachChild(node, visit);
++  }
++  visit(tree);
++}
++process.stdout.write(JSON.stringify(results));
+diff --git a/skills/repository-assessment/scripts/imports.go b/skills/repository-assessment/scripts/imports.go
+new file mode 100644
+index 0000000..9dee010
+--- /dev/null
++++ b/skills/repository-assessment/scripts/imports.go
+@@ -0,0 +1,48 @@
++//go:build ignore
++
++package main
++
++import (
++	"encoding/json"
++	"go/ast"
++	"go/parser"
++	"go/token"
++	"os"
++	"strconv"
++	"strings"
++)
++
++func must(e error) {
++	if e != nil {
++		panic(e)
++	}
++}
++func main() {
++	var paths []string
++	must(json.NewDecoder(os.Stdin).Decode(&paths))
++	rows := map[string][][4]any{}
++	for _, path := range paths {
++		data, err := os.ReadFile(path)
++		must(err)
++		lines := strings.Split(string(data), "\n")
++		set := token.NewFileSet()
++		f, err := parser.ParseFile(set, path, data, parser.ParseComments|parser.SkipObjectResolution)
++		must(err)
++		rows[path] = nil
++		add := func(n ast.Node, kind, body string) {
++			line := set.PositionFor(n.Pos(), false).Line
++			rows[path] = append(rows[path], [4]any{line, kind, body, strings.TrimSpace(lines[line-1])})
++		}
++		for _, spec := range f.Imports {
++			target, err := strconv.Unquote(spec.Path.Value)
++			must(err)
++			add(spec, "import", target)
++		}
++		for _, group := range f.Comments {
++			for _, c := range group.List {
++				add(c, "comment", strings.TrimSpace(strings.TrimSuffix(c.Text[2:], "*/")))
++			}
++		}
++	}
++	must(json.NewEncoder(os.Stdout).Encode(rows))
++}
