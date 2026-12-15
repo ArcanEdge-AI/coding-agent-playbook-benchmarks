@@ -21,6 +21,27 @@ The subsequent Windows path fix changed only the optional pstack installer. A na
 
 The patched full bundled install with skill verification and pstack opt-in passed on that same profile and on a clean profile. Both automatic repeats with configuration preservation reported “Already current” with byte-identical configuration. All four runs verified 1,806 managed hashes, 34 standalone registrations, 63 pstack registrations and 35 expected automatic entries. Both profiles matched all 713 files in each of the managed source and plugin cache. The original external source and unrelated configuration were preserved. No live Windows settings changed.
 
-The patch was tested on Windows in bundled mode. Earlier connected-mode testing used a manual path workaround. It does not verify the patched connected-mode path. These checks do not measure provider availability or agent cost.
+Earlier connected testing used a manual path workaround. The bundled runs above established the fix in bundled mode only.
+
+## Native Windows connected verification
+
+On December 15, 2026, a Windows operator verified the same patched distribution on build 26300 with Codex CLI 0.178.0-alpha.5 and Python 3.12.10. The runs used disposable unauthenticated homes, skill roots, temporary storage and CLI caches with public downloads. The live configuration, instructions, managed manifest and pstack checksum manifest stayed unchanged.
+
+One profile started clean. The other started with `--full --bundled-skills --verify-skills` (34/34 registered and visible) and an external pstack registration from the matching local marketplace in a directory containing a space. Codex wrote an extended-length path and omitted `marketplaceSource` from its listing. Migration preserved the native path and original external source without manual edits.
+
+Both profiles ran `install/install.py --full --verify-skills --with-pstack`, then `install/install.py --full --verify-skills --keep-config` without repeating the opt-in. All four runs exited successfully. Both repeats reported pstack already current and left configuration byte-identical. Personal notes, an unrelated skill and the reasoning setting survived. The four retired provider folders matched their backups byte for byte across 1,645 files, with no duplicate active routes.
+
+- Each run verified 160/160 managed hashes, 202 local references, five agent profiles, 30/30 standalone registrations and 63 pstack registrations. The installer confirmed 31/31 automatic entries covering the 30 standalone skills (including `worktree-lifecycle`) and `setup-pstack`. The other 62 pstack skills require explicit invocation.
+- Both profiles matched all 713 files in each of the managed source and CLI cache for `pstack-codex@pstack-local` version `0.15.51+codex.2`.
+- Two publisher routes were counted separately. Taste 2.5.1 exposed `taste-skill:design-taste-frontend` for new designs and redesigns. Humanizer 5.0.0 exposed `humanizer:humanizer`. Both were enabled, registered and visible once each. Independent `check_marketplace.py` checks passed on both repeats. Impeccable `skill-v4.13.16` downloaded successfully.
+- Fresh `codex debug prompt-input` output independently confirmed the full instructions and automatic entries without invoking skills.
+
+Two additional bundled profiles exercised migration refusal. One had an edited `design-taste-frontend` skill file and the other explicitly disabled Taste. Both stopped with the expected error. Skill files, profiles, instructions, manifest and available configuration remained byte-identical.
+
+These checks cover installation and visibility. They do not establish model behavior, design quality, agent cost, future publisher availability, the status of separately managed Intuitive Software Design or a live profile upgrade.
+
+## Distribution identity
+
+The Windows operator reported archive SHA-256 `5c2b31587984bfe641fedba89fd1e008ba408d967f1a52d01759ccb698ed8d11` for the combined playbook #15 (`75e45a6`), installer #16 (`e64abd6`) and pstack #17 (`9e4cebc`) distribution.
 
 The verified 2,563-file playbook tree has SHA-256 `31bdf3de3d21218baecf86b30ac1f40ce2ff9b2d18938b771ea45944acd79866`. Hash UTF-8 lines consisting of each sorted relative POSIX path, a space, the raw file SHA-256 in lowercase hexadecimal and LF. The installer file `install/pstack.py` has SHA-256 `8350b64ad1003fc112fb087fbfb670b9431b1eb568a31aa3fb01bf7d3c72f36a`.
